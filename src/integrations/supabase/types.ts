@@ -24,6 +24,7 @@ export type Database = {
           target_student_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           body: string
@@ -63,6 +64,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attendance_date?: string
           class_name: string
@@ -102,6 +104,7 @@ export type Database = {
           message: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -129,6 +132,7 @@ export type Database = {
           teacher_id: string
           topics: string
         }
+        ComputedFields: never
         Insert: {
           class_name: string
           created_at?: string
@@ -157,6 +161,7 @@ export type Database = {
           place: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -188,6 +193,7 @@ export type Database = {
           receipt_no: string
           recorded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -231,6 +237,7 @@ export type Database = {
           status: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -279,6 +286,7 @@ export type Database = {
           teacher_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_path?: string | null
@@ -324,6 +332,7 @@ export type Database = {
           teacher_id: string
           term: string
         }
+        ComputedFields: never
         Insert: {
           assessment: string
           comment?: string | null
@@ -373,6 +382,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -399,6 +409,7 @@ export type Database = {
           target_student_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           class_name?: string | null
           created_by?: string
@@ -443,6 +454,7 @@ export type Database = {
           school_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: string
           contact_email?: string | null
@@ -484,6 +496,7 @@ export type Database = {
           medical_notes: string
           student_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           class_name?: string
@@ -526,6 +539,7 @@ export type Database = {
           subject: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           class_name: string
           created_at?: string
@@ -548,6 +562,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
