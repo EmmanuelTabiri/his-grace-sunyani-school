@@ -116,6 +116,9 @@
   --public-shadow: 0 12px 30px oklch(0.25 0.05 258 / .08);
   --public-stage-shade: linear-gradient(0deg, oklch(0.18 0.045 258 / .96), oklch(0.18 0.045 258 / .12) 90%);
   --public-hero-gold: oklch(0.61 0.105 79);
+  --whatsapp-background: #167b42;
+  --whatsapp-hover: #116334;
+  --whatsapp-foreground: #ffffff;
   background: var(--background);
   color: var(--foreground);
 }
@@ -152,6 +155,9 @@
 .public-site .skip-link:focus { top: 1rem; }
 .public-site a, .public-site button { transition: color .18s, background-color .18s; }
 .public-site :focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
+.public-site .public-whatsapp { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 40; height: 56px; padding-inline: 18px; border-radius: 28px; background: var(--whatsapp-background); color: var(--whatsapp-foreground); box-shadow: var(--public-shadow); font-weight: 800; }
+.public-site .public-whatsapp:hover { background: var(--whatsapp-hover); }
+.public-site .public-whatsapp svg { width: 24px; height: 24px; }
 @media (max-width: 767px) {
   .public-site .container-page { padding-inline: 1.25rem; }
   .public-site .public-header .container-page { height: 80px; }

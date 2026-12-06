@@ -16,3 +16,4 @@
 - Keep owner-supplied gallery photographs in a separate asset-backed gallery collection, distinct from generated illustrative public imagery.
 
 - School operations use browser queries under RLS; attendance is assignment-scoped and mark approval/publication is trigger-enforced to protect family records.
+- Public WhatsApp links use the browser-safe contact module and shared SiteLayout, keeping the destination consistent across public pages without adding chat controls to private portals.
