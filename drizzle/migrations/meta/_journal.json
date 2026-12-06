@@ -92,6 +92,13 @@
       "when": 1795277488045,
       "tag": "0012_restrict_school_settings_read",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796557750596,
+      "tag": "0013_harden_role_checks_and_student_links",
+      "breakpoints": true
     }
   ]
 }

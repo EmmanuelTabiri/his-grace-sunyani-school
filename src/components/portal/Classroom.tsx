@@ -202,9 +202,12 @@ function Attachment({ path, name }: { path: string | null; name: string | null }
   async function open() {
     if (!path) return;
     const w = window.open("", "_blank");
-    const { data, error } = await supabase.storage.from("homework").createSignedUrl(path, 120);
+    // Download with the signed-in session so access is checked on every open; no shareable link is issued.
+    const { data, error } = await supabase.storage.from("homework").download(path);
     if (error || !data) { w?.close(); toast.error("Could not open the attachment."); return; }
-    if (w) w.location.href = data.signedUrl; else window.location.href = data.signedUrl;
+    const url = URL.createObjectURL(data);
+    if (w) w.location.href = url; else window.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
   return <button type="button" onClick={open} className="mt-1 text-sm font-bold text-primary underline">📎 {name ?? "Attachment"}</button>;
 }
