@@ -3,7 +3,7 @@ export const school = {
   name: "His Grace Academy",
   motto: "Grace, Knowledge, Excellence",
   location: "Penkwase, Sunyani, Bono Region, Ghana",
-  phone: "+233 24 000 0000",
+  phone: "+233 24 465 2220",
   email: "info@hisgraceacademy.edu.gh",
   hours: "08:00–15:00 (8:00 am–3:00 pm)",
 };

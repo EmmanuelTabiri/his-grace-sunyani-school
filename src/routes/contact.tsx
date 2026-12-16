@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { SiteLayout, PageHeader, meta } from '@/components/SiteLayout';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Button } from '@/components/ui/button';
+import { school } from '@/lib/school';
 
 export const Route = createFileRoute('/contact')({
   head: () => meta('Contact & enquiries', 'Contact His Grace Academy in Penkwase, Sunyani. Send an admission enquiry or find the school’s confirmed location.'),
@@ -11,7 +12,7 @@ export const Route = createFileRoute('/contact')({
 
 const details = [
   { icon: MapPin, label: 'School location', value: 'Penkwase, Sunyani, Bono Region, Ghana' },
-  { icon: Phone, label: 'Telephone', value: 'Awaiting school confirmation' },
+  { icon: Phone, label: 'Telephone', value: school.phone, href: 'tel:+233244652220' },
   { icon: Mail, label: 'Email address', value: 'Awaiting school confirmation' },
   { icon: Clock, label: 'Office hours', value: '08:00–15:00 (8:00 am–3:00 pm)' },
 ];
@@ -30,7 +31,7 @@ function Contact() {
                 <detail.icon size={21} className="mt-1 shrink-0 text-primary" />
                 <div>
                   <p className="text-sm font-bold">{detail.label}</p>
-                  <p className="mt-1 text-muted-foreground">{detail.value}</p>
+                  <p className="mt-1 text-muted-foreground">{'href' in detail ? <a href={detail.href} className="underline underline-offset-4">{detail.value}</a> : detail.value}</p>
                 </div>
               </div>
             ))}
