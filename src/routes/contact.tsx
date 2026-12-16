@@ -13,7 +13,7 @@ const details = [
   { icon: MapPin, label: 'School location', value: 'Penkwase, Sunyani, Bono Region, Ghana' },
   { icon: Phone, label: 'Telephone', value: 'Awaiting school confirmation' },
   { icon: Mail, label: 'Email address', value: 'Awaiting school confirmation' },
-  { icon: Clock, label: 'Office hours', value: 'Awaiting school confirmation' },
+  { icon: Clock, label: 'Office hours', value: '08:00–15:00 (8:00 am–3:00 pm)' },
 ];
 
 function Contact() {

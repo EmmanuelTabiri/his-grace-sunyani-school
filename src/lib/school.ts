@@ -5,7 +5,7 @@ export const school = {
   location: "Penkwase, Sunyani, Bono Region, Ghana",
   phone: "+233 24 000 0000",
   email: "info@hisgraceacademy.edu.gh",
-  hours: "Mon – Fri, 7:00am – 4:00pm",
+  hours: "08:00–15:00 (8:00 am–3:00 pm)",
 };
 
 export const news = [
