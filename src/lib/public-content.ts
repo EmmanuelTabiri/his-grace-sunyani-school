@@ -1,7 +1,7 @@
 import classroom from '@/assets/classroom.jpg';
 import science from '@/assets/science.jpg';
 import sports from '@/assets/sports.jpg';
-import welcome from '@/assets/school-welcome.jpg';
+import welcome from '@/assets/classroom-welcome.webp.asset.json';
 
 export type PublicImage = {
   src: string;
@@ -19,9 +19,9 @@ export type PublicImage = {
  */
 export const publicImages = {
   homeHero: {
-    src: welcome,
-    alt: 'Illustrative image of a Ghanaian teacher helping pupils with their work; not a photograph of His Grace Academy',
-    illustrative: true,
+     src: welcome.url,
+     alt: 'Pupils seated at classroom desks at His Grace Academy',
+     illustrative: false,
   },
   aboutClassroom: {
     src: classroom,

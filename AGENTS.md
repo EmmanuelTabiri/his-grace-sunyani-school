@@ -14,6 +14,7 @@
 - Scope public website styling beneath .public-site so private portal design remains unchanged; centralize illustrative media and public event queries for consistent public pages.
 - Contact enquiries use browser inserts with insert-only visitor access and administrator-only reads; display success only after the database accepts the enquiry.
 - Keep owner-supplied gallery photographs in a separate asset-backed gallery collection, distinct from generated illustrative public imagery.
+- Use an asset-backed owner photograph for the home opening image through public-content; keep its real-photo status distinct from illustrative learning images.
 
 - School operations use browser queries under RLS; attendance is assignment-scoped and mark approval/publication is trigger-enforced to protect family records.
 - Public WhatsApp links use the browser-safe contact module and shared SiteLayout, keeping the destination consistent across public pages without adding chat controls to private portals.
