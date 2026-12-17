@@ -13,7 +13,7 @@ export const Route = createFileRoute('/contact')({
 const details = [
   { icon: MapPin, label: 'School location', value: 'Penkwase, Sunyani, Bono Region, Ghana' },
   { icon: Phone, label: 'Telephone', value: school.phone, href: 'tel:+233244652220' },
-  { icon: Mail, label: 'Email address', value: 'Awaiting school confirmation' },
+  { icon: Mail, label: 'Email address', value: school.email, href: `mailto:${school.email}` },
   { icon: Clock, label: 'Office hours', value: '08:00–15:00 (8:00 am–3:00 pm)' },
 ];
 

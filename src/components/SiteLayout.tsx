@@ -5,6 +5,7 @@ import logo from '@/assets/school-logo.png.asset.json';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { schoolWhatsAppUrl } from '@/lib/whatsapp';
+import { school } from '@/lib/school';
 
 const nav = [
   { to: '/', label: 'Home' }, { to: '/about', label: 'About' },
@@ -39,7 +40,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div><div className="flex items-center gap-3"><img src={logo.url} alt="His Grace Academy crest" width={68} height={68} className="h-16 w-16 rounded-lg bg-card p-1 object-contain"/><p className="font-display text-2xl">His Grace Academy</p></div><p className="mt-5 flex max-w-xs gap-2 text-sm leading-relaxed text-navy-foreground/75"><MapPin size={18} className="shrink-0"/>Penkwase, Sunyani<br/>Bono Region, Ghana</p><p className="mt-5 text-xs text-navy-foreground/60">Official social links awaiting confirmation.</p></div>
         <div><h2 className="!font-sans text-sm font-bold text-secondary">Explore the school</h2><ul className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 text-sm">{nav.map(n => <li key={n.to}><Link to={n.to} className="text-navy-foreground/80 hover:text-secondary">{n.label}</Link></li>)}</ul></div>
-        <div><h2 className="!font-sans text-sm font-bold text-secondary">Let’s start a conversation</h2><p className="mt-5 text-sm leading-relaxed text-navy-foreground/75">Ask about admission, arrange a visit, or share your questions with us.</p><Button asChild variant="secondary" className="mt-5 h-11"><Link to="/contact">Admissions enquiry<ArrowRight/></Link></Button><p className="mt-4 text-xs text-navy-foreground/60">Phone and email awaiting confirmation.</p></div>
+        <div><h2 className="!font-sans text-sm font-bold text-secondary">Let’s start a conversation</h2><p className="mt-5 text-sm leading-relaxed text-navy-foreground/75">Ask about admission, arrange a visit, or share your questions with us.</p><Button asChild variant="secondary" className="mt-5 h-11"><Link to="/contact">Admissions enquiry<ArrowRight/></Link></Button><p className="mt-4 break-all text-xs text-navy-foreground/75"><a href={`mailto:${school.email}`} className="underline underline-offset-4">{school.email}</a></p></div>
       </div><div className="container-page flex flex-wrap justify-between gap-3 border-t border-navy-foreground/15 py-6 text-xs text-navy-foreground/65"><p>© 2026 His Grace Academy. All rights reserved.</p><Link to="/portal" className="hover:text-secondary">School portal <span aria-hidden>↗</span></Link></div>
     </footer>
     {isPublicPage && <Button asChild className="public-whatsapp" size="lg">
