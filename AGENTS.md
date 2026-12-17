@@ -18,3 +18,5 @@
 
 - School operations use browser queries under RLS; attendance is assignment-scoped and mark approval/publication is trigger-enforced to protect family records.
 - Public WhatsApp links use the browser-safe contact module and shared SiteLayout, keeping the destination consistent across public pages without adding chat controls to private portals.
+
+- Authentication emails use the managed email SDK and a shared school-brand header; keep all six action types and let the SDK verify webhook callers.
