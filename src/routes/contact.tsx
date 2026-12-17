@@ -39,9 +39,9 @@ function Contact() {
           <div className="mt-9 border-y bg-muted px-6 py-8">
             <MapPin size={28} className="text-primary" />
             <h3 className="mt-4 text-xl">Penkwase · Sunyani · Ghana</h3>
-            <p className="mt-3 text-sm text-muted-foreground">The exact school map pin is awaiting confirmation.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Exact school location: 8MQW+2M9, Sunyani, Ghana</p>
             <Button asChild variant="link" className="mt-4 px-0">
-              <a href="https://www.google.com/maps/search/?api=1&query=Penkwase%2C%20Sunyani%2C%20Ghana" target="_blank" rel="noopener noreferrer">View the Penkwase area<ArrowUpRight /></a>
+              <a href="https://www.google.com/maps/search/?api=1&query=8MQW%2B2M9%2C%20Sunyani%2C%20Ghana" target="_blank" rel="noopener noreferrer">View the school on Google Maps<ArrowUpRight /></a>
             </Button>
           </div>
         </div>
