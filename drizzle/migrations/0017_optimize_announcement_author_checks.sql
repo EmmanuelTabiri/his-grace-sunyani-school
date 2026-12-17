@@ -1,0 +1,1 @@
+ALTER POLICY "staff authors edit announcements" ON public.announcements USING (author_id = (select auth.uid()) AND (select public.is_staff((select auth.uid())))) WITH CHECK (author_id = (select auth.uid()) AND (select public.is_staff((select auth.uid()))));

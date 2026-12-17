@@ -1,0 +1,2 @@
+GRANT UPDATE (title, body) ON public.announcements TO authenticated;
+CREATE POLICY "staff authors edit announcements" ON public.announcements FOR UPDATE TO authenticated USING (author_id = auth.uid() AND public.is_staff(auth.uid())) WITH CHECK (author_id = auth.uid() AND public.is_staff(auth.uid()));

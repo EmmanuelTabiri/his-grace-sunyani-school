@@ -113,6 +113,20 @@
       "when": 1797488346170,
       "tag": "0015_tighten_former_staff_and_account_links",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797489136029,
+      "tag": "0016_allow_authors_to_edit_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797489237117,
+      "tag": "0017_optimize_announcement_author_checks",
+      "breakpoints": true
     }
   ]
 }

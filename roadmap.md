@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Authors can edit posted announcements, with access checks and verification
 - [x] Daily class attendance, absence summaries, and linked-family attendance views
 - [x] Guardian contacts and emergency details in student records
 - [x] Reviewed marks and term report cards before family publication

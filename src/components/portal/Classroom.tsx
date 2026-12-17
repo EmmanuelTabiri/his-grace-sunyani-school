@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { dueStatus } from "@/lib/due";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const field = "w-full rounded-xl border bg-background px-3 py-2";
 
@@ -30,6 +31,8 @@ export function StaffTools({ userId, show }: { userId: string; show: string }) {
   const { students, marks, homework, news, diary } = useData();
   const classes = [...new Set(students.map((s) => s.class_name).filter(Boolean))].sort();
   const [klass, setKlass] = useState("");
+  const [editingNews, setEditingNews] = useState<News | null>(null);
+  const [savingNews, setSavingNews] = useState(false);
   const refresh = () => qc.invalidateQueries();
   const done = (error: { message: string } | null, msg: string, form?: HTMLFormElement) => {
     if (error) toast.error(error.message.includes("marks_score_range") ? "Score must be between 0 and the maximum score." : error.message);
@@ -74,6 +77,25 @@ export function StaffTools({ userId, show }: { userId: string; show: string }) {
       title: String(f.get("title")), body: String(f.get("body")), class_name: String(f.get("class") || "").startsWith("student:") ? null : (f.get("class") as string) || null, target_student_id: String(f.get("class") || "").startsWith("student:") ? String(f.get("class")).slice(8) : null, author_id: userId,
     });
     done(error, "Announcement posted", form);
+  }
+  async function saveNews(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!editingNews || editingNews.author_id !== userId || savingNews) return;
+    const f = new FormData(e.currentTarget);
+    const title = String(f.get("title") || "").trim();
+    const body = String(f.get("body") || "").trim();
+    if (!title || !body) { toast.error("Enter a title and message."); return; }
+    setSavingNews(true);
+    try {
+      const { data, error } = await supabase.from("announcements").update({ title, body })
+        .eq("id", editingNews.id).eq("author_id", userId).select("id").single();
+      if (error || !data) { toast.error("Could not save the announcement. Check your access and try again."); return; }
+      await qc.invalidateQueries({ queryKey: ["announcements"] });
+      setEditingNews(null);
+      toast.success("Announcement updated");
+    } catch {
+      toast.error("Could not save the announcement. Please try again.");
+    } finally { setSavingNews(false); }
   }
   async function addDiary(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -190,8 +212,17 @@ export function StaffTools({ userId, show }: { userId: string; show: string }) {
           <FormField label="Message" full><textarea name="body" required rows={3} placeholder="Write your announcement…" className={field} /></FormField>
           <div className="portal-form-actions portal-field-full"><button className="btn-primary">Post announcement</button></div>
         </form>
-        <NewsList items={news} onDelete={(id) => remove("announcements", id)} userId={userId} />
+        <NewsList items={news} onDelete={(id) => remove("announcements", id)} onEdit={setEditingNews} userId={userId} />
       </Card>
+      <Dialog open={Boolean(editingNews)} onOpenChange={(open) => { if (!open && !savingNews) setEditingNews(null); }}>
+        <DialogContent className="portal-app portal-dialog"><DialogHeader><DialogTitle>Edit announcement</DialogTitle><DialogDescription>Update your title and message. The audience and original posting date stay unchanged.</DialogDescription></DialogHeader>
+          {editingNews && <form key={editingNews.id} onSubmit={saveNews} className="portal-form-grid">
+            <FormField label="Title" full><input name="title" required defaultValue={editingNews.title} className={field} /></FormField>
+            <FormField label="Message" full><textarea name="body" required rows={5} defaultValue={editingNews.body} className={field} /></FormField>
+            <div className="portal-form-actions portal-field-full"><button type="button" className="btn-outline" disabled={savingNews} onClick={() => setEditingNews(null)}>Cancel</button><button className="btn-primary" disabled={savingNews}>{savingNews ? "Saving…" : "Save changes"}</button></div>
+          </form>}
+        </DialogContent>
+      </Dialog>
       </>}
     </>
   );
@@ -250,13 +281,16 @@ export function MyClasses({ userId, show }: { userId: string; show: string }) {
 }
 
 type News = { id: string; title: string; body: string; class_name: string | null; created_at: string; author_id: string; target_student_id?: string | null };
-function NewsList({ items, onDelete, userId }: { items: News[]; onDelete?: (id: string) => void; userId?: string }) {
+function NewsList({ items, onDelete, onEdit, userId }: { items: News[]; onDelete?: (id: string) => void; onEdit?: (news: News) => void; userId?: string }) {
   if (items.length === 0) return <p className="text-muted-foreground">No announcements yet.</p>;
   return (
     <ul className="space-y-2">{items.map((n) => (
       <li key={n.id} className="rounded-xl border p-4">
         <div className="flex justify-between gap-2"><p className="font-bold">{n.title}</p>
-          {onDelete && n.author_id === userId && <button onClick={() => onDelete(n.id)} className="text-sm font-bold text-destructive">Delete</button>}</div>
+          {n.author_id === userId && <div className="flex shrink-0 gap-3">
+            {onEdit && <button onClick={() => onEdit(n)} className="text-sm font-bold">Edit</button>}
+            {onDelete && <button onClick={() => onDelete(n.id)} className="text-sm font-bold text-destructive">Delete</button>}
+          </div>}</div>
         <p className="text-xs text-muted-foreground">{new Date(n.created_at).toLocaleDateString()} · {n.class_name ?? "Whole school"}</p>
         <p className="mt-1 text-sm">{n.body}</p>
       </li>))}</ul>
