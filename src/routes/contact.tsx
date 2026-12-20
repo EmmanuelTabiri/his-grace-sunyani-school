@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { school } from '@/lib/school';
 
 export const Route = createFileRoute('/contact')({
+  staticData: { sitemap: true },
   head: () => meta('Contact & enquiries', 'Contact His Grace Academy in Penkwase, Sunyani. Send an admission enquiry or find the school’s confirmed location.'),
   component: Contact,
 });

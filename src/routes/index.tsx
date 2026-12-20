@@ -7,7 +7,7 @@ import { PublicEvents } from '@/components/PublicEvents';
 import { learningStages, publicImages, schoolImages } from '@/lib/public-content';
 import { galleryImages } from '@/lib/gallery-images';
 
-export const Route = createFileRoute('/')({head:()=>meta('Welcome to His Grace Academy','Discover His Grace Academy in Penkwase, Sunyani. Explore learning, school life and admissions, or contact the school.'),component:Home});
+export const Route = createFileRoute('/')({staticData:{sitemap:true},head:()=>meta('Welcome to His Grace Academy','Discover His Grace Academy in Penkwase, Sunyani. Explore learning, school life and admissions, or contact the school.'),component:Home});
 const highlights = [
   {icon:BookOpen,title:'Learning & academics',text:'Explore learning stages and ask about subject choices.',to:'/academics'},
   {icon:Trees,title:'Our school environment',text:'Connect with the school to learn about its facilities.',to:'/about'},

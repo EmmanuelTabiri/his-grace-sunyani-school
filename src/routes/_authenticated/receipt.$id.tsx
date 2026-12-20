@@ -7,6 +7,7 @@ import { meta } from "@/components/SiteLayout";
 import logo from "@/assets/school-logo.png.asset.json";
 
 export const Route = createFileRoute("/_authenticated/receipt/$id")({
+  staticData: { sitemap: false },
   head: () => { const tags = meta("Fee Receipt", "View and print a paid school fee receipt from His Grace Academy."); return { ...tags, meta: [...tags.meta, { name: "robots", content: "noindex" }] }; },
   component: Receipt,
 });

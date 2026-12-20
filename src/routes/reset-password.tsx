@@ -5,7 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, Crest, meta } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => meta("Set New Password", "Choose a new password for your His Grace Academy portal account."),
+  staticData: { sitemap: false },
+  head: () => { const tags = meta("Set New Password", "Choose a new password for your His Grace Academy portal account."); return { ...tags, meta: [...tags.meta, { name: "robots", content: "noindex" }] }; },
   component: Reset,
 });
 

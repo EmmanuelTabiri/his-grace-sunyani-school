@@ -6,7 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, Crest, meta } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/auth")({
-  head: () => meta("Portal Sign In", "Sign in to the His Grace Academy portal for administrators, head teachers, teachers, students and parents."),
+  staticData: { sitemap: false },
+  head: () => { const tags = meta("Portal Sign In", "Sign in to the His Grace Academy portal for administrators, head teachers, teachers, students and parents."); return { ...tags, meta: [...tags.meta, { name: "robots", content: "noindex" }] }; },
   component: AuthPage,
 });
 

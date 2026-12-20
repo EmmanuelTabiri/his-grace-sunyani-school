@@ -21,6 +21,7 @@ import { Attendance, Payments, ResultReview, FamilyRecord, Calendar } from "@/co
 import { defaultSchoolSettings } from "@/lib/school-settings";
 
 export const Route = createFileRoute("/_authenticated/portal")({
+  staticData: { sitemap: false },
   head: () => { const tags = meta("School Portal", "Manage students, teachers, learning and school fees at His Grace Academy."); return { ...tags, meta: [...tags.meta, { name: "robots", content: "noindex" }] }; },
   validateSearch: (s: Record<string, unknown>): { s?: string } => (typeof s["s"] === "string" ? { s: s["s"] as string } : {}),
   component: Portal,
