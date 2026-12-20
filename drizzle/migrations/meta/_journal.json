@@ -127,6 +127,13 @@
       "when": 1797489237117,
       "tag": "0017_optimize_announcement_author_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797807103028,
+      "tag": "0018_create_public_school_news",
+      "breakpoints": true
     }
   ]
 }

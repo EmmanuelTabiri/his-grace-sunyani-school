@@ -20,3 +20,5 @@
 - Public WhatsApp links use the browser-safe contact module and shared SiteLayout, keeping the destination consistent across public pages without adding chat controls to private portals.
 
 - Authentication emails use the managed email SDK and a shared school-brand header; keep all six action types and let the SDK verify webhook callers.
+
+- Store explicitly approved public news separately from portal announcements; public reads must never expose the private announcement collection.

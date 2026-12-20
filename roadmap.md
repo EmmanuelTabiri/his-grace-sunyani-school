@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Publish the approved End of First Term story on Home and News & Events, preserving private announcements
 - [x] Authors can edit posted announcements, with access checks and verification
 - [x] Daily class attendance, absence summaries, and linked-family attendance views
 - [x] Guardian contacts and emergency details in student records

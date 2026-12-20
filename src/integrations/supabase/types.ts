@@ -397,6 +397,28 @@ export type Database = {
         }
         Relationships: []
       }
+      public_school_news: {
+        Row: {
+          body: string
+          id: string
+          published_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          id?: string
+          published_at?: string
+          title: string
+        }
+        Update: {
+          body?: string
+          id?: string
+          published_at?: string
+          title?: string
+        }
+        Relationships: []
+      }
       school_calendar: {
         Row: {
           class_name: string | null
