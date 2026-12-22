@@ -9,9 +9,15 @@ describe("portal navigation by role", () => {
     expect(ids(["head_teacher"])).not.toContain("fees");
     expect(ids(["teacher"])).not.toContain("reports");
   });
+  it("accountants handle fees and shop sales, and nothing else", () => {
+    expect(ids(["accountant"])).toEqual(["fees", "sales"]);
+    expect(ids(["admin"])).toContain("sales");
+    for (const role of ["head_teacher", "teacher", "student", "parent"] as const) expect(ids([role])).not.toContain("sales");
+    expect(ids(["teacher", "accountant"])).toEqual(expect.arrayContaining(["marks", "fees", "sales"]));
+  });
   it("only administrators see school settings", () => {
     expect(ids(["admin"])).toContain("settings");
-    for (const role of ["head_teacher", "teacher", "student", "parent"] as const) {
+    for (const role of ["head_teacher", "accountant", "teacher", "student", "parent"] as const) {
       expect(ids([role])).not.toContain("settings");
     }
   });

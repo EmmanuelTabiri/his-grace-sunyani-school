@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Portal data is read/written from the browser client with RLS; roles live in public.user_roles and the first signup becomes admin (trigger) — keeps access server-enforced without extra API layers.
-- Fees are charges; fee_payments is the immutable receipt ledger, written only by the locked administrator payment RPC; legacy paid-fee receipts remain available for compatibility.
+- Fees are charges; fee_payments is the immutable receipt ledger, written only by the locked finance (administrator or accountant) payment RPC; legacy paid-fee receipts remain available for compatibility.
 - Admin and head teacher share student management; head teacher role changes are teacher-only and exclude leadership accounts, enforced by RLS as well as UI checks.
 - Scope public website styling beneath .public-site so private portal design remains unchanged; centralize illustrative media and public event queries for consistent public pages.
 - Contact enquiries use browser inserts with insert-only visitor access and administrator-only reads; display success only after the database accepts the enquiry.
@@ -22,3 +22,5 @@
 - Authentication emails use the managed email SDK and a shared school-brand header; keep all six action types and let the SDK verify webhook callers.
 
 - Store explicitly approved public news separately from portal announcements; public reads must never expose the private announcement collection.
+
+- Money access goes through is_finance() (administrator or accountant) in RLS and RPCs; shop sales are an add-only receipt ledger whose total and receipt number are set by a database trigger, never by the browser.

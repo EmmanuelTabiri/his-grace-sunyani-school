@@ -501,6 +501,54 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_sales: {
+        Row: {
+          buyer_name: string
+          created_at: string
+          id: string
+          items: NonNullable<Json>
+          method: string
+          receipt_no: string
+          recorded_by: string
+          sale_date: string
+          student_id: string | null
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_name: string
+          created_at?: string
+          id?: string
+          items: NonNullable<Json>
+          method?: string
+          receipt_no?: string
+          recorded_by?: string
+          sale_date?: string
+          student_id?: string | null
+          total?: number
+        }
+        Update: {
+          buyer_name?: string
+          created_at?: string
+          id?: string
+          items?: NonNullable<Json>
+          method?: string
+          receipt_no?: string
+          recorded_by?: string
+          sale_date?: string
+          student_id?: string | null
+          total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_sales_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       students: {
         Row: {
           active: boolean
@@ -613,6 +661,7 @@ export type Database = {
         Returns: boolean
       }
       in_my_class: { Args: { _class: string }; Returns: boolean }
+      is_finance: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
       record_fee_payment: {
         Args: {
@@ -632,7 +681,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "teacher" | "student" | "parent" | "head_teacher"
+      app_role:
+        | "admin"
+        | "teacher"
+        | "student"
+        | "parent"
+        | "head_teacher"
+        | "accountant"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -760,7 +815,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "teacher", "student", "parent", "head_teacher"],
+      app_role: [
+        "admin",
+        "teacher",
+        "student",
+        "parent",
+        "head_teacher",
+        "accountant",
+      ],
     },
   },
 } as const

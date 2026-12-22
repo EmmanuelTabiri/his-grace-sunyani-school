@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import logo from "@/assets/school-logo.png.asset.json";
-import { Bell, BookOpen, ChevronLeft, ChevronRight, ClipboardList, FileText, GraduationCap, LayoutDashboard, Megaphone, Menu, NotebookPen, Plus, Receipt, School, Settings, Table2, UserCog, type LucideIcon } from "lucide-react";
+import { Bell, BookOpen, ChevronLeft, ChevronRight, ClipboardList, FileText, GraduationCap, LayoutDashboard, Megaphone, Menu, NotebookPen, Plus, Receipt, School, Settings, Table2, UserCog, type LucideIcon, ShoppingBag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cedi } from "@/lib/money";
 import { downloadPdfReport } from "@/lib/report-pdf";
@@ -17,6 +17,7 @@ import { meta } from "@/components/SiteLayout";
 import { ROLES, roleLabel, canChangeRole, type Role } from "@/lib/portal-access";
 import { portalSections, type SectionId } from "@/lib/portal-nav";
 import { SchoolSettings, useSchoolSettings } from "@/components/portal/SchoolSettings";
+import { Sales } from "@/components/portal/Sales";
 import { Attendance, Payments, ResultReview, FamilyRecord, Calendar } from "@/components/portal/Operations";
 import { defaultSchoolSettings } from "@/lib/school-settings";
 
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/portal")({
 });
 
 const field = "w-full rounded-lg border bg-background px-3 py-2";
-const ICONS: Record<SectionId, LucideIcon> = { attendance: ClipboardList, family: GraduationCap, review: ClipboardList, calendar: School, overview: LayoutDashboard, students: GraduationCap, staff: UserCog, classes: School, gradebook: Table2, marks: ClipboardList, results: ClipboardList, homework: BookOpen, announcements: Megaphone, diary: NotebookPen, fees: Receipt, reports: FileText, settings: Settings };
+const ICONS: Record<SectionId, LucideIcon> = { attendance: ClipboardList, family: GraduationCap, review: ClipboardList, calendar: School, overview: LayoutDashboard, students: GraduationCap, staff: UserCog, classes: School, gradebook: Table2, marks: ClipboardList, results: ClipboardList, homework: BookOpen, announcements: Megaphone, diary: NotebookPen, fees: Receipt, sales: ShoppingBag, reports: FileText, settings: Settings };
 const PAGE_DESCRIPTIONS: Record<SectionId, string> = {
   attendance: "Daily attendance and absence records.", family: "Student placement and emergency contacts.", review: "Submit, review and approve term results.", calendar: "Holidays, examinations and school dates.",
   overview: "Here’s a clear view of what’s happening across your school.",
@@ -42,6 +43,7 @@ const PAGE_DESCRIPTIONS: Record<SectionId, string> = {
   announcements: "Share important updates and event details with the school community.",
   diary: "Share a concise daily summary of topics studied with students and families.",
   fees: "Track student charges, payment status and receipt references.",
+  sales: "Sell books, uniforms and other school items, and give each buyer a receipt.",
   reports: "Download titled, date-stamped PDF reports for school records.",
   settings: "Manage the details used across the school portal.",
 };
@@ -82,7 +84,9 @@ function Portal() {
   const isLeader = roles.includes("admin") || roles.includes("head_teacher");
   const isTeacher = roles.includes("teacher");
   const isStaff = isLeader || isTeacher;
-  const isFamily = !isStaff && (roles.includes("student") || roles.includes("parent"));
+  const isAdmin = roles.includes("admin");
+  const isFinance = isAdmin || roles.includes("accountant");
+  const isFamily = !isStaff && !isFinance && (roles.includes("student") || roles.includes("parent"));
   const { data: schoolSettings = defaultSchoolSettings() } = useSchoolSettings(roles.length > 0);
   const sections = portalSections(roles);
   const current = (sections.find((x) => x.id === search.s) ?? sections[0]);
@@ -99,7 +103,7 @@ function Portal() {
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
-  const referenceOrder: SectionId[] = ["overview", "attendance", "family", "review", "calendar", "students", "staff", "classes", "marks", "gradebook", "homework", "diary", "fees", "announcements", "results", "reports", "settings"];
+  const referenceOrder: SectionId[] = ["overview", "attendance", "family", "review", "calendar", "students", "staff", "classes", "marks", "gradebook", "homework", "diary", "fees", "sales", "announcements", "results", "reports", "settings"];
   const orderedSections = [...sections].sort((a, b) => referenceOrder.indexOf(a.id) - referenceOrder.indexOf(b.id));
   const nav = (
     <nav aria-label="Portal sections" className="portal-nav flex-1 overflow-y-auto">
@@ -122,7 +126,7 @@ function Portal() {
       <span className="min-w-0 leading-tight"><span className="portal-brand block truncate">{schoolSettings.school_name}</span><span className="portal-brand-subtitle mt-1 block">School management</span></span>
     </Link>
   );
-  const schoolChip = <div className="portal-school-chip"><span className="portal-school-mark"><School className="h-4 w-4" /></span><span className="min-w-0"><b className="block truncate text-[11px] text-primary">{schoolSettings.school_name}</b><span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{isLeader ? "Administration workspace" : isTeacher ? "Teacher workspace" : "Family workspace"}</span></span></div>;
+  const schoolChip = <div className="portal-school-chip"><span className="portal-school-mark"><School className="h-4 w-4" /></span><span className="min-w-0"><b className="block truncate text-[11px] text-primary">{schoolSettings.school_name}</b><span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{isLeader ? "Administration workspace" : isTeacher ? "Teacher workspace" : isFinance ? "Accounts office" : "Family workspace"}</span></span></div>;
   const account = <div className="flex items-center gap-2.5"><span className="portal-avatar">{initialsFor(me?.full_name || firstName)}</span><span className="min-w-0"><b className="block truncate text-[11px] text-primary">{me?.full_name || "My account"}</b><span className="block truncate text-[10px] text-muted-foreground">{portalRole(roles)}</span></span></div>;
 
   return (
@@ -181,6 +185,8 @@ function Portal() {
                 </div>}
                 <MyClasses userId={user.id} show={s} />
               </>}
+              {isFinance && !isAdmin && s === "fees" && <Payments admin />}
+              {isFinance && s === "sales" && <Sales />}
               {s === "calendar" && <Calendar leader={isLeader} />}
               {isStaff && s === "attendance" && <Attendance userId={user.id} leader={isLeader} />}
               {isStaff && s === "review" && <ResultReview userId={user.id} leader={isLeader} />}
@@ -302,7 +308,7 @@ function AdminArea({ roles, userId, show }: { roles: Role[]; userId: string; sho
     <>
       {show !== "overview" && <PageIntro section={section} family={false} title={title} action={pageAction} />}
 
-      {show === "staff" && <Card title={isAdmin ? "People & role access" : "Teachers & access"} subtitle="Accounts must be created on the portal sign-in page before assigning access." bodyClass="!p-0">
+      {show === "staff" && <Card title={isAdmin ? "People & role access" : "Teachers & access"} subtitle="Give each account its access here. New people can sign up on the portal sign-in page." bodyClass="!p-0">
         <div className="portal-toolbar"><input value={uq} onChange={(e) => setUq(e.target.value)} placeholder="Search by name or email…" className={`${field} portal-search`} aria-label="Search people" /></div>
         <div className="portal-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Account status</th><th>Actions</th></tr></thead>
           <tbody>{people.map((p) => <tr key={p.id}>
