@@ -20,7 +20,7 @@ export function Sales() {
   const [studentId, setStudentId] = useState("");
   const [busy, setBusy] = useState(false);
   const [query, setQuery] = useState("");
-  const students = useQuery({ queryKey: ["sale-students"], queryFn: async () => { const r = await supabase.from("students").select("id, full_name, class_name").order("full_name"); if (r.error) throw r.error; return r.data; } });
+  const students = useQuery({ queryKey: ["finance-student-directory"], queryFn: async () => { const r = await supabase.rpc("list_finance_students"); if (r.error) throw r.error; return r.data; } });
   const sales = useQuery({ queryKey: ["shop-sales"], queryFn: async () => { const r = await supabase.from("shop_sales").select("*").order("created_at", { ascending: false }).limit(500); if (r.error) throw r.error; return r.data; } });
   const items = cleanSaleItems(rows);
   const total = items ? saleTotal(items) : 0;
@@ -58,6 +58,7 @@ export function Sales() {
           <label className="portal-field"><span>Buyer's name</span><input className={field} value={buyer} onChange={(e) => setBuyer(e.target.value)} maxLength={120} required /></label>
           <label className="portal-field"><span>Student (optional)</span><select className={field} value={studentId} onChange={(e) => chooseStudent(e.target.value)}><option value="">Not for a student</option>{students.data?.map((s) => <option key={s.id} value={s.id}>{s.full_name} · {s.class_name}</option>)}</select></label>
         </div>
+        {students.isError ? <p role="alert" className="text-sm">Students could not be loaded. Please reload the page.</p> : !students.isPending && !students.data?.length && <p className="text-sm text-muted-foreground">No students have been added yet.</p>}
         <div className="space-y-2">
           {rows.map((row, index) => (
             <div key={index} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_90px_130px_auto]">

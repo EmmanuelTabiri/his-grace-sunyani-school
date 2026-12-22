@@ -23,4 +23,4 @@
 
 - Store explicitly approved public news separately from portal announcements; public reads must never expose the private announcement collection.
 
-- Money access goes through is_finance() (administrator or accountant) in RLS and RPCs; shop sales are an add-only receipt ledger whose total and receipt number are set by a database trigger, never by the browser.
+- Money access goes through is_finance() (administrator or accountant) in RLS and RPCs; shop sales are an add-only receipt ledger whose total and receipt number are set by a database trigger, never by the browser. Finance student lookups use list_finance_students (id, name and class only), never a broad accountant read of student family or medical fields.

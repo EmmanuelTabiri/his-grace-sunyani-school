@@ -148,6 +148,13 @@
       "when": 1797965218933,
       "tag": "0020_accountant_finance_and_shop_sales",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797966380173,
+      "tag": "0021_finance_student_name_class_directory",
+      "breakpoints": true
     }
   ]
 }

@@ -663,6 +663,14 @@ export type Database = {
       in_my_class: { Args: { _class: string }; Returns: boolean }
       is_finance: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
+      list_finance_students: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          class_name: string
+          full_name: string
+          id: string
+        }[]
+      }
       record_fee_payment: {
         Args: {
           _amount: number
