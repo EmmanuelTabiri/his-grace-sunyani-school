@@ -1,9 +1,76 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Expand, ChevronLeft, ChevronRight } from 'lucide-react';
-import { SiteLayout, PageHeader, AdmissionsCTA, meta } from '@/components/SiteLayout';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { galleryImages as schoolImages } from '@/lib/gallery-images';
-export const Route=createFileRoute('/gallery')({staticData:{sitemap:true},head:()=>meta('School gallery','School celebrations and community photographs from His Grace Academy, Penkwase, Sunyani.'),component:Gallery});
-function Gallery(){const [selected,setSelected]=useState<number|null>(null);const photo=selected===null?null:schoolImages[selected];return <SiteLayout><PageHeader eyebrow="Gallery" title="Learning. Discovery. Togetherness." intro="Moments from our school community — celebrations, performances and shared achievements."/><section className="container-page py-16"><div className="grid gap-7 md:grid-cols-3">{schoolImages.map((p,i)=><figure key={p.src}><Button variant="ghost" className="group relative block h-auto w-full overflow-hidden rounded-lg p-0" aria-label={`Enlarge ${p.caption}`} onClick={()=>setSelected(i)}><img src={p.src} alt={p.alt} loading="lazy" width={1200} height={912} className="aspect-[4/3] w-full bg-muted object-contain"/><span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-md bg-background text-primary"><Expand size={18}/></span></Button><figcaption className="mt-5"><span className="public-eyebrow">{p.category}</span><h2 className="mt-2 text-xl">{p.caption}</h2></figcaption></figure>)}</div></section><Dialog open={photo!==null} onOpenChange={open=>{if(!open)setSelected(null)}}><DialogContent className="public-site max-w-4xl"><DialogTitle>{photo?.caption}</DialogTitle><DialogDescription>Photographs shared by His Grace Academy.</DialogDescription>{photo&&<img src={photo.src} alt={photo.alt} width={1200} height={912} className="max-h-[65vh] w-full rounded-md object-contain"/>}<div className="flex items-center justify-between"><Button variant="outline" size="icon" aria-label="Previous image" onClick={()=>setSelected(i=>((i??0)+schoolImages.length-1)%schoolImages.length)}><ChevronLeft/></Button><span className="text-sm text-muted-foreground">{(selected??0)+1} / {schoolImages.length}</span><Button variant="outline" size="icon" aria-label="Next image" onClick={()=>setSelected(i=>((i??0)+1)%schoolImages.length)}><ChevronRight/></Button></div></DialogContent></Dialog><AdmissionsCTA/></SiteLayout>}
+import { smallPhoto } from "@/lib/school-photos";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
+import { SiteLayout, PageHeader, meta, AdmissionsCTA } from "@/components/SiteLayout";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { galleryImages as images } from "@/lib/gallery-images";
+export const Route = createFileRoute("/gallery")({
+  staticData: { sitemap: true },
+  head: () => meta("Gallery", "Courtyard performances, celebrations and school photographs."),
+  component: Gallery,
+});
+function Gallery() {
+  const [at, setAt] = useState<number | null>(null);
+  const shift = (d: number) => setAt((i) => ((i ?? 0) + images.length + d) % images.length);
+  const photo = at === null ? null : images[at];
+  return (
+    <SiteLayout>
+      <PageHeader
+        eyebrow="Gallery"
+        title="Our school album"
+        intro="From presentation day to performances in the courtyard. Open a photograph to see it in full."
+      />
+      <div className="wrap gallery-list">
+        {images.map((p, i) => (
+          <button
+            type="button"
+            aria-label={"Enlarge " + p.caption}
+            key={p.src}
+            onClick={() => setAt(i)}
+          >
+            <img
+              src={smallPhoto(p.src)}
+              alt={p.alt}
+              loading={i > 2 ? "lazy" : "eager"}
+            />
+            <span>
+              {p.caption}
+              <Expand size={18} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <Dialog
+        open={photo !== null}
+        onOpenChange={(v) => {
+          if (!v) setAt(null);
+        }}
+      >
+        <DialogContent
+          className="public-site lightbox"
+          aria-describedby={undefined}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") shift(1);
+            if (e.key === "ArrowLeft") shift(-1);
+          }}
+        >
+          <DialogTitle>{photo?.caption}</DialogTitle>
+          {photo && <img src={photo.src} alt={photo.alt} />}
+          <div>
+            <button aria-label="Previous image" onClick={() => shift(-1)}>
+              <ArrowLeft />
+            </button>
+            <span aria-live="polite">
+              {(at ?? 0) + 1} / {images.length}
+            </span>
+            <button aria-label="Next image" onClick={() => shift(1)}>
+              <ArrowRight />
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      <AdmissionsCTA />
+    </SiteLayout>
+  );
+}

@@ -1,32 +1,147 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { Suspense } from 'react';
-import { ArrowRight, BookOpen, HeartHandshake, ClipboardList, Trees } from 'lucide-react';
-import { SiteLayout, AdmissionsCTA, meta } from '@/components/SiteLayout';
-import { Button } from '@/components/ui/button';
-import { PublicEvents } from '@/components/PublicEvents';
-import { PublicNews } from '@/components/PublicNews';
-import { learningStages, publicImages, schoolImages } from '@/lib/public-content';
-import { galleryImages } from '@/lib/gallery-images';
+import { schoolPhotos } from "@/lib/school-photos";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { SiteLayout, meta } from "@/components/SiteLayout";
+import { PublicNews } from "@/components/PublicNews";
+import { Engraving } from "@/components/Engraving";
+import { galleryImages } from "@/lib/gallery-images";
+import { classroomPhoto, photoSet } from "@/lib/public-content";
 
-export const Route = createFileRoute('/')({staticData:{sitemap:true},head:()=>meta('Welcome to His Grace Academy','Discover His Grace Academy in Penkwase, Sunyani. Explore learning, school life and admissions, or contact the school.'),component:Home});
-const highlights = [
-  {icon:BookOpen,title:'Learning & academics',text:'Explore learning stages and ask about subject choices.',to:'/academics'},
-  {icon:Trees,title:'Our school environment',text:'Connect with the school to learn about its facilities.',to:'/about'},
-  {icon:HeartHandshake,title:'School & home, connected',text:'Families can follow published marks, homework and daily diaries.',to:'/portal'},
-  {icon:ClipboardList,title:'Beyond the classroom',text:'Find school events and enquire about activities.',to:'/news'},
+export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
+  head: () =>
+    meta(
+      "Penkwase, Sunyani",
+      "Meet the His Grace Academy community in Sunyani, Ghana. Explore classes, enquire about admissions or visit the school portal.",
+    ),
+  component: Home,
+});
+const slides = [
+  { ...galleryImages[8]!, caption: "A dance in the courtyard", y: "26%" },
+  { ...classroomPhoto, caption: "Inside the classroom", y: "58%" },
+  { ...galleryImages[1]!, caption: "A proud moment", y: "39%" },
+  { ...galleryImages[4]!, caption: "Together in rhythm", y: "50%" },
+];
+function Album() {
+  const [active, setActive] = useState(0);
+  const slide = slides[active]!;
+  return (
+    <figure className="opening-photo" aria-label="Photographs from His Grace Academy">
+      <img
+        key={slide.src}
+        src={slide.src}
+        alt={slide.alt}
+        srcSet={photoSet(slide.src)}
+        sizes="(max-width:760px) 100vw, 57vw"
+        style={{ objectPosition: "50% " + slide.y }}
+        fetchPriority="high"
+      />
+      <figcaption>
+        <span aria-live="polite">{slide.caption}</span>
+        <div>
+          <button
+            aria-label="Previous photograph"
+            onClick={() => setActive((active + slides.length - 1) % slides.length)}
+          >
+            <ArrowLeft />
+          </button>
+          <button
+            aria-label="Next photograph"
+            onClick={() => setActive((active + 1) % slides.length)}
+          >
+            <ArrowRight />
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+const paths = [
+  { to: "/academics", icon: "book", title: "Academics", text: "Explore our classes" },
+  { to: "/news", icon: "calendar", title: "News & events", text: "Read the latest from school" },
+  { to: "/contact", icon: "place", title: "Visit us", text: "Directions and office hours" },
 ] as const;
-function Home() { return <SiteLayout>
-  <section className="public-hero bg-muted">
-    <div className="container-page public-hero-grid">
-      <div className="public-hero-copy"><span className="public-eyebrow">A school community in Sunyani</span><h1>A place to<br/>learn, belong<br/>&amp; <em>become.</em></h1><p className="max-w-md text-base leading-relaxed text-muted-foreground">A new chapter in your child’s learning starts with a conversation. Discover His Grace Academy in Penkwase, Sunyani. We’re glad you’re here.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="h-12 px-5"><Link to="/admissions">Explore admissions<ArrowRight/></Link></Button><Button asChild variant="outline" className="h-12 bg-transparent px-5"><Link to="/about">Get to know us</Link></Button></div></div>
-      <figure className="public-hero-visual"><img src={publicImages.homeHero.src} alt={publicImages.homeHero.alt} width={1280} height={960} fetchPriority="high" className="public-hero-photo"/><span className="public-hero-stamp" aria-hidden="true">Growing<br/>together</span><figcaption className="public-hero-label"><span className="public-hero-label-mark" aria-hidden="true">✦</span><div><p className="font-display text-lg text-primary">His Grace Academy</p><p className="text-xs text-muted-foreground">Penkwase · Sunyani, Ghana</p></div></figcaption>{publicImages.homeHero.illustrative && <p className="public-hero-disclaimer text-xs text-muted-foreground">Illustrative image — not a photograph of His Grace Academy</p>}</figure>
-    </div>
-  </section>
-  <section className="container-page py-14 md:py-20"><div className="grid gap-7 md:grid-cols-[1fr_1fr]"><div><span className="public-eyebrow">A school. A community. A shared journey.</span><h2 className="mt-4 text-3xl leading-tight md:text-4xl">Welcome to His Grace Academy,<br/>right here in Sunyani.</h2></div><div className="md:pt-6"><p className="leading-relaxed text-muted-foreground">His Grace Academy is located in Penkwase, Sunyani, Ghana. This is a place for families to connect with the school, explore admissions and stay close to their child’s learning.</p><Button asChild variant="link" className="mt-4 px-0"><Link to="/about">Get to know our school<ArrowRight/></Link></Button></div></div>
-  </section>
-  <section className="bg-muted"><div className="container-page grid sm:grid-cols-2 lg:grid-cols-4">{highlights.map(h=><div className="public-value border-b p-6 sm:border-r lg:border-b-0" key={h.title}><h.icon size={25} className="text-secondary"/><h3 className="mt-4 text-xl">{h.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{h.text}</p><Button asChild variant="link" className="mt-3 h-auto px-0"><Link to={h.to}>Discover more<ArrowRight/></Link></Button></div>)}</div></section>
-  <section><div className="container-page py-16 md:py-20"><span className="public-eyebrow">Find the next stage</span><div className="mt-3 flex flex-wrap items-end justify-between gap-4"><h2 className="text-3xl md:text-4xl">Growing, one step at a time.</h2><Button asChild variant="link" className="px-0"><Link to="/academics">Explore academics<ArrowRight/></Link></Button></div><div className="mt-9 grid gap-6 md:grid-cols-3">{learningStages.map((l,index)=>{ const image=schoolImages[index]; return <Link key={l.title} to="/academics" className="public-stage group relative flex min-h-80 items-end overflow-hidden rounded-md bg-navy p-6 text-navy-foreground">{image && <img src={image.src} alt={image.alt} width={1200} height={912} loading="lazy" className="absolute inset-0 h-full w-full object-cover"/>}<span className="public-stage-shade absolute inset-0" aria-hidden="true"/><div className="relative w-full"><span className="text-xs font-bold text-secondary">{l.number} · HIS GRACE ACADEMY</span><h3 className="mt-3 text-3xl">{l.title}</h3><p className="mt-3 max-w-64 text-sm leading-relaxed text-navy-foreground/90">{l.detail}</p><span className="mt-5 flex items-center justify-between text-xs text-navy-foreground/80"><span>Illustrative photograph</span><ArrowRight size={20}/></span></div></Link>;})}</div><p className="mt-4 text-xs text-muted-foreground">Illustrative images — not photographs of His Grace Academy. Class availability and subject options await confirmation.</p></div></section>
-  <section className="public-school-life bg-navy text-navy-foreground"><div className="container-page grid items-center gap-10 py-16 md:grid-cols-[.8fr_1.2fr] md:gap-16 md:py-20"><div><span className="public-eyebrow">Learning, discovery & togetherness</span><h2 className="mt-4 text-3xl leading-tight md:text-4xl">A glimpse of school life.</h2><p className="mt-5 max-w-sm leading-relaxed text-navy-foreground/80">School celebrations and shared moments from the photographs supplied by His Grace Academy.</p><Button asChild variant="link" className="mt-5 px-0 text-secondary"><Link to="/gallery">Visit the gallery<ArrowRight/></Link></Button></div><div className="grid grid-cols-2 gap-4">{galleryImages.slice(0,2).map((p,index)=><figure className={index===1?'pt-8':''} key={p.src}><Link to="/gallery"><img src={p.src} alt={p.alt} width={600} height={720} loading="lazy" className="public-photo aspect-[4/5] w-full object-cover"/></Link><figcaption className="mt-3 text-sm text-navy-foreground/80">{p.caption}</figcaption></figure>)}</div></div></section>
-  <section className="container-page grid gap-12 border-t py-16 md:grid-cols-2"><div><span className="public-eyebrow">Stay connected</span><h2 className="mt-3 text-3xl">Latest school news</h2><Suspense fallback={<p role="status">Loading school news…</p>}><PublicNews compact/></Suspense><Button asChild variant="link" className="mt-5 px-0"><Link to="/news">News & Events<ArrowRight/></Link></Button></div><div><h2 className="mb-6 text-3xl">Upcoming events</h2><Suspense fallback={<p role="status">Loading events…</p>}><PublicEvents compact/></Suspense></div></section>
-  <AdmissionsCTA/>
-</SiteLayout>; }
+function Home() {
+  return (
+    <SiteLayout>
+      <section className="opening">
+        <div className="wrap">
+          <div className="welcome">
+            <div className="origin">
+              <Engraving kind="lamp" />
+              Penkwase, Sunyani <i /> Ghana
+            </div>
+            <h1>
+              Welcome to
+              <br />
+              <em>His Grace.</em>
+            </h1>
+            <p>
+              Explore our classes from nursery to junior high, meet our school community and plan a
+              visit with your family.
+            </p>
+            <div className="actions">
+              <Link to="/admissions" className="action gold">
+                Admissions <ArrowRight />
+              </Link>
+              <Link to="/about" className="line-link">
+                Our school <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+        </div>
+        <Album />
+      </section>
+      <div className="quick">
+        <nav className="wrap" aria-label="Quick links">
+          {paths.map((p) => (
+            <Link key={p.to} to={p.to}>
+              <Engraving kind={p.icon} />
+              <span>
+                <b>{p.title}</b>
+                <small>{p.text}</small>
+              </span>
+              <ArrowUpRight />
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className="wrap story-band">
+        <div className="story-images">
+          <img src={classroomPhoto.src} alt={classroomPhoto.alt} loading="lazy" />
+          <img src={schoolPhotos[0].small} alt={galleryImages[0]!.alt} loading="lazy" />
+        </div>
+        <section>
+          <h2>
+            In the classroom,
+            <br />
+            <em>in the courtyard.</em>
+          </h2>
+          <p>
+            On a school day, you’ll find pupils working at their desks. On a celebration day, those
+            same children take the floor and the courtyard fills with families.
+          </p>
+          <Link className="line-link" to="/gallery">
+            See our school in pictures <ArrowRight />
+          </Link>
+        </section>
+      </div>
+      <div className="wrap updates">
+        <section>
+          <h2>School news</h2>
+          <PublicNews compact />
+        </section>
+        <section className="family-space">
+          <h2>Already at His Grace?</h2>
+          <p>
+            Open your school portal for homework, class diaries, published results and fee receipts.
+          </p>
+          <Link className="action" to="/portal">
+            School portal <ArrowUpRight />
+          </Link>
+        </section>
+      </div>
+    </SiteLayout>
+  );
+}

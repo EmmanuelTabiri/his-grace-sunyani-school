@@ -1,7 +1,77 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, CalendarDays, FileText } from 'lucide-react';
-import { SiteLayout, PageHeader, AdmissionsCTA, meta } from '@/components/SiteLayout';
-import { Button } from '@/components/ui/button';
-export const Route = createFileRoute('/admissions')({staticData:{sitemap:true},head:()=>meta('Admissions','Enquire about joining His Grace Academy in Penkwase, Sunyani. Ask about available classes, requirements and confirmed admission dates.'),component:Admissions});
-const steps=[{title:'Start a conversation',text:'Tell the school about your child and the class you are interested in.'},{title:'Confirm the details',text:'Ask about available places, required documents, fees and key dates.'},{title:'Plan your next step',text:'Arrange a visit and follow the application guidance provided by the school.'}];
-function Admissions(){return <SiteLayout><PageHeader eyebrow="Admissions" title="A new beginning starts here." intro="We’re here to help you explore your child’s next chapter at His Grace Academy."/><section className="container-page grid gap-14 py-16 lg:grid-cols-[1.3fr_1fr]"><div><span className="public-eyebrow">Getting started</span><h2 className="mt-3 text-3xl">Your enquiry, step by step.</h2><ol className="mt-8 divide-y border-y">{steps.map((s,i)=><li key={s.title} className="flex gap-5 py-7"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary font-bold">{i+1}</span><div><h3 className="text-xl">{s.title}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p></div></li>)}</ol></div><div className="space-y-9 lg:pt-9"><div><FileText className="text-primary"/><h2 className="mt-4 text-2xl">Application requirements</h2><p className="mt-4 leading-relaxed text-muted-foreground">The official document checklist and admission fees are awaiting confirmation. Please enquire before preparing an application.</p></div><div className="border-t pt-8"><CalendarDays className="text-primary"/><h2 className="mt-4 text-2xl">Key dates</h2><p className="mt-4 text-muted-foreground">No admission dates have been confirmed for publication yet.</p></div><Button asChild variant="secondary" className="h-12 px-6"><Link to="/contact">Explore admission with us<ArrowRight/></Link></Button></div></section><AdmissionsCTA/></SiteLayout>}
+import { schoolPhotos } from "@/lib/school-photos";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Plus } from "lucide-react";
+import { SiteLayout, PageHeader, meta } from "@/components/SiteLayout";
+import { learningStages } from "@/lib/public-content";
+export const Route = createFileRoute("/admissions")({
+  staticData: { sitemap: true },
+  head: () => meta("Admissions", "Enquire about a place at His Grace Academy or arrange to visit."),
+  component: Admissions,
+});
+const questions = [
+  [
+    "What documents will I need?",
+    "Tell the office the class you are applying for and whether your child is transferring. Ask for the current checklist before preparing documents.",
+  ],
+  [
+    "How much are the fees?",
+    "Request the fee schedule for your child’s class and intended term. The office can also explain payment arrangements.",
+  ],
+  [
+    "Can we visit first?",
+    "Yes. Call +233 24 465 2220 between 8 am and 3 pm to arrange a time with the office.",
+  ],
+  [
+    "When can my child start?",
+    "Include your preferred start date in your enquiry. The school will confirm availability and explain what happens next.",
+  ],
+];
+function Admissions() {
+  return (
+    <SiteLayout>
+      <PageHeader
+        eyebrow="Admissions"
+        title="Joining His Grace"
+        intro="Choose a class to ask about a place. Include your preferred start term so the office can help with fees, documents and dates."
+      />
+      <div className="wrap admission-layout">
+        <section>
+          {learningStages.map((s) => (
+            <Link className="stage" key={s.title} to="/contact" search={{ topic: s.title }}>
+              <div>
+                <h2>{s.title}</h2>
+                <p>{s.range}</p>
+              </div>
+              <ArrowRight />
+            </Link>
+          ))}
+          <Link className="line-link" to="/contact" search={{ topic: "Admissions" }}>
+            Help me choose a class <ArrowRight />
+          </Link>
+        </section>
+        <figure>
+          <img src={schoolPhotos[3].large} alt="A young pupil at a certificate presentation" />
+        </figure>
+      </div>
+      <section className="wrap faq">
+        <div>
+          <h2>Before you apply</h2>
+          <Link className="action" to="/contact" search={{ topic: "School visit" }}>
+            Arrange a visit <ArrowRight />
+          </Link>
+        </div>
+        <div>
+          {questions.map(([q, a]) => (
+            <details key={q}>
+              <summary>
+                {q}
+                <Plus />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}

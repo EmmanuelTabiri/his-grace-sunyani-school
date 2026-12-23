@@ -1,55 +1,61 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { SiteLayout, PageHeader, meta } from '@/components/SiteLayout';
-import { EnquiryForm } from '@/components/EnquiryForm';
-import { Button } from '@/components/ui/button';
-import { school } from '@/lib/school';
-
-export const Route = createFileRoute('/contact')({
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { SiteLayout, meta, mapLink } from "@/components/SiteLayout";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { topics } from "@/lib/public-content";
+import { school } from "@/lib/school";
+import { schoolWhatsAppUrl } from "@/lib/whatsapp";
+export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
-  head: () => meta('Contact & enquiries', 'Contact His Grace Academy in Penkwase, Sunyani. Send an admission enquiry or find the school’s confirmed location.'),
+  validateSearch: (s: Record<string, unknown>): { topic?: string } =>
+    typeof s["topic"] === "string" && topics.includes(s["topic"]) ? { topic: s["topic"] } : {},
+  head: () =>
+    meta(
+      "Contact",
+      "Contact the school office in Penkwase, Sunyani for class places, visits and portal help.",
+    ),
   component: Contact,
 });
-
-const details = [
-  { icon: MapPin, label: 'School location', value: 'Penkwase, Sunyani, Bono Region, Ghana' },
-  { icon: Phone, label: 'Telephone', value: school.phone, href: 'tel:+233244652220' },
-  { icon: Mail, label: 'Email address', value: school.email, href: `mailto:${school.email}` },
-  { icon: Clock, label: 'Office hours', value: '08:00–15:00 (8:00 am–3:00 pm)' },
-];
-
 function Contact() {
+  const { topic } = Route.useSearch();
   return (
     <SiteLayout>
-      <PageHeader eyebrow="Contact" title="Let’s start a conversation." intro="Questions about admissions or school life? We’d love to hear from you." />
-      <section className="container-page grid gap-14 py-16 lg:grid-cols-2">
-        <div>
-          <span className="public-eyebrow">Visit His Grace Academy</span>
-          <h2 className="mt-3 text-3xl">Find us in Penkwase, Sunyani.</h2>
-          <div className="mt-8 space-y-6">
-            {details.map((detail) => (
-              <div key={detail.label} className="flex gap-4">
-                <detail.icon size={21} className="mt-1 shrink-0 text-primary" />
-                <div>
-                  <p className="text-sm font-bold">{detail.label}</p>
-                  <p className="mt-1 text-muted-foreground">{'href' in detail ? <a href={detail.href} className="underline underline-offset-4">{detail.value}</a> : detail.value}</p>
-                </div>
-              </div>
-            ))}
+      <div className="wrap contact-layout">
+        <section>
+          <h1>{topic === "School visit" ? "Plan a visit" : "School office"}</h1>
+          <p>Call between 8 am and 3 pm, or leave us a message.</p>
+          <div className="actions">
+            <a className="action" href="tel:+233244652220">
+              <Phone />
+              {school.phone}
+            </a>
+            <a
+              href={schoolWhatsAppUrl}
+              className="line-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle />
+              WhatsApp
+            </a>
           </div>
-          <div className="mt-9 border-y bg-muted px-6 py-8">
-            <MapPin size={28} className="text-primary" />
-            <h3 className="mt-4 text-xl">Penkwase · Sunyani · Ghana</h3>
-            <p className="mt-3 text-sm text-muted-foreground">Exact school location: 8MQW+2M9, Sunyani, Ghana</p>
-            <Button asChild variant="link" className="mt-4 px-0">
-              <a href="https://www.google.com/maps/search/?api=1&query=8MQW%2B2M9%2C%20Sunyani%2C%20Ghana" target="_blank" rel="noopener noreferrer">View the school on Google Maps<ArrowUpRight /></a>
-            </Button>
-          </div>
+          <a className="office-mail" href={"mailto:" + school.email}>
+            {school.email}
+          </a>
+          <address>
+            <h2>Find us in Penkwase</h2>Sunyani, Bono Region, Ghana
+            <br />
+            8MQW+2M9, Sunyani
+            <br />
+            <a className="line-link" target="_blank" rel="noopener noreferrer" href={mapLink}>
+              Open Google Maps <ArrowUpRight />
+            </a>
+          </address>
+        </section>
+        <div className="paper">
+          <EnquiryForm key={topic} topic={topic ?? "General enquiry"} />
         </div>
-        <div className="rounded-lg border bg-muted p-6 sm:p-8">
-          <EnquiryForm />
-        </div>
-      </section>
+      </div>
     </SiteLayout>
   );
 }

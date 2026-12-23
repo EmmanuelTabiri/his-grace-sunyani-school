@@ -1,7 +1,41 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, BookOpen, Users } from 'lucide-react';
-import { SiteLayout, PageHeader, AdmissionsCTA, meta } from '@/components/SiteLayout';
-import { Button } from '@/components/ui/button';
-import { learningStages } from '@/lib/public-content';
-export const Route = createFileRoute('/academics')({staticData:{sitemap:true},head:()=>meta('Academics & learning','Explore learning stages and enquire about subjects, teaching and student support at His Grace Academy, Sunyani.'),component:Academics});
-function Academics(){return <SiteLayout><PageHeader eyebrow="Academics" title="Every stage, a new possibility." intro="Find out about learning at His Grace Academy and discuss the right next step for your child."/><section className="container-page py-16"><span className="public-eyebrow">Learning stages</span><h2 className="mt-3 text-3xl">Start with your child’s next step.</h2><div className="mt-8 grid gap-6 md:grid-cols-3">{learningStages.map(l=><article key={l.title} className="rounded-lg border bg-card p-7"><span className="text-sm text-muted-foreground">{l.number}</span><h3 className="mt-6 text-2xl">{l.title}</h3><p className="mt-4 text-muted-foreground">{l.detail}</p><Button asChild variant="link" className="mt-5 px-0"><Link to="/contact">Ask about availability<ArrowRight/></Link></Button></article>)}</div><p className="mt-5 text-sm text-muted-foreground">Class availability, age ranges and subject lists are awaiting school confirmation.</p></section><section className="bg-muted"><div className="container-page grid gap-12 py-14 md:grid-cols-2"><div><BookOpen className="text-primary"/><h2 className="mt-4 text-2xl">Subjects & teaching</h2><p className="mt-4 leading-relaxed text-muted-foreground">Contact the school for its current subject list, curriculum and teaching approach.</p></div><div><Users className="text-primary"/><h2 className="mt-4 text-2xl">Keeping families involved</h2><p className="mt-4 leading-relaxed text-muted-foreground">Students and parents can view published marks, teacher feedback, homework and daily class diaries through their linked school portal accounts.</p><Button asChild variant="link" className="mt-4 px-0"><Link to="/portal">Open the school portal<ArrowRight/></Link></Button></div></div></section><AdmissionsCTA/></SiteLayout>}
+import { classroomUrl } from "@/lib/school-photos";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { SiteLayout, PageHeader, AdmissionsCTA, meta } from "@/components/SiteLayout";
+import { learningStages } from "@/lib/public-content";
+export const Route = createFileRoute("/academics")({
+  staticData: { sitemap: true },
+  head: () =>
+    meta(
+      "Academics",
+      "Explore learning at His Grace Academy from early years through junior high.",
+    ),
+  component: Academics,
+});
+function Academics() {
+  return (
+    <SiteLayout>
+      <PageHeader
+        eyebrow="Academics"
+        title="Learning at His Grace"
+        intro="Choose the stage your child is entering. The office can confirm places, subjects and entry requirements for the term."
+      />
+      <div className="wrap levels">
+        <img src={classroomUrl} alt="Our classroom in Penkwase" />
+        <div>
+          {learningStages.map((s) => (
+            <section key={s.title}>
+              <h2>{s.title}</h2>
+              <b>{s.range}</b>
+              <p>{s.description}</p>
+              <Link className="line-link" to="/contact" search={{ topic: s.title }}>
+                Ask about {s.title.toLowerCase()} <ArrowRight />
+              </Link>
+            </section>
+          ))}
+        </div>
+      </div>
+      <AdmissionsCTA />
+    </SiteLayout>
+  );
+}

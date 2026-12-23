@@ -1,0 +1,1349 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("/school/newsreader-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("/school/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/school/instrument-sans-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --ink: #371921;
+  --wine: #60182b;
+  --maroon: #461021;
+  --paper: #fffcf6;
+  --sand: #f5efdf;
+  --gold: #f2cc80;
+  --hair: #dfd7c8;
+  --slate: #605457;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Instrument Sans", Arial, sans-serif;
+}
+html {
+  scroll-padding-top: 100px;
+}
+button:enabled,
+summary,
+select {
+  cursor: pointer;
+}
+.public-site {
+  font: 400 16px/1.58 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  --primary: var(--wine);
+  --secondary: var(--gold);
+  --input: #cfc4b7;
+  --border: var(--hair);
+  --muted-foreground: var(--slate);
+}
+.public-site :where(h1, h2, h3) {
+  font-family: var(--serif);
+  font-weight: 480;
+  line-height: 1.04;
+  letter-spacing: -0.043em;
+  color: var(--wine);
+  text-wrap: balance;
+}
+.public-site h1 {
+  font-size: clamp(3.1rem, 5.1vw, 5.35rem);
+}
+.public-site h2 {
+  font-size: clamp(2rem, 3.35vw, 3.7rem);
+}
+.public-site h3 {
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+}
+.public-site p {
+  color: var(--slate);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.public-site .wrap {
+  width: min(88%, 1376px);
+  margin-inline: auto;
+}
+.public-site :where(a, button) {
+  transition:
+    background 0.22s,
+    color 0.22s,
+    border-color 0.22s;
+}
+.public-site :focus-visible {
+  outline: 3px solid #ae761c;
+  outline-offset: 4px;
+}
+.public-site .skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 90;
+  transform: translateY(-200%);
+  color: white;
+  background: var(--wine);
+  padding: 1em;
+}
+.public-site .skip-link:focus {
+  transform: none;
+}
+.public-site .mast {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid #47152016;
+  z-index: 35;
+}
+.public-site .mast-inner,
+.public-site .mast-tools,
+.public-site .mast nav,
+.school-brand,
+.public-site .actions,
+.public-site .action,
+.public-site .line-link,
+.public-site .portal-link {
+  display: flex;
+  align-items: center;
+}
+.public-site .mast-inner {
+  height: 94px;
+  justify-content: space-between;
+  gap: 26px;
+}
+.school-brand {
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--wine);
+  font: 580 clamp(22px, 1.88vw, 31px)/1 var(--serif);
+  letter-spacing: -0.045em;
+}
+.school-brand em {
+  font-weight: 480;
+}
+.school-brand .crest {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+.school-brand span {
+  padding-top: 0.23em;
+}
+.public-site .mast nav {
+  gap: clamp(20px, 2.5vw, 46px);
+  font-size: clamp(14px, 1.04vw, 17px);
+  font-weight: 550;
+}
+.public-site .mast nav a {
+  position: relative;
+  padding: 14px 0;
+}
+.public-site .mast nav a:after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ae761c;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.public-site .mast nav a:is(:hover, [aria-current="page"]):after {
+  transform: none;
+}
+.public-site .action,
+.public-site .portal-link,
+.public-site .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  gap: 19px;
+  padding: 0 24px;
+  min-height: 53px;
+  background: var(--wine);
+  color: #fffdf6;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.public-site .portal-link {
+  min-height: 47px;
+  font-size: 15px;
+  gap: 16px;
+  padding: 0 20px;
+}
+.public-site .portal-link:hover,
+.public-site .action:hover,
+.public-site .btn-primary:hover {
+  background: #841f38;
+}
+.public-site .gold {
+  color: #421326;
+  background: var(--gold);
+}
+.public-site .gold:hover {
+  background: #ffe5a8;
+}
+.public-site :is(.portal-link, .action, .line-link) svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.2s;
+}
+.public-site :is(.action, .line-link, .portal-link):hover svg:last-child {
+  transform: translateX(3px);
+}
+.public-site .line-link {
+  width: fit-content;
+  gap: 13px;
+  border-bottom: 1px solid currentColor;
+  min-height: 41px;
+  font-size: 16px;
+  font-weight: 580;
+  color: var(--wine);
+}
+.public-site .line-link:hover {
+  color: #96590c;
+}
+.public-site .actions {
+  gap: clamp(15px, 2.5vw, 42px);
+  flex-wrap: wrap;
+}
+.public-site .menu-toggle {
+  display: none;
+}
+.public-site.menu-sheet {
+  padding: 42px 25px;
+  overflow: auto;
+  gap: 16px;
+  max-width: 380px;
+  color: var(--wine);
+}
+.public-site.menu-sheet h2 {
+  font-size: 2rem;
+}
+.public-site.menu-sheet nav a {
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  font-weight: 600;
+}
+.public-site.menu-sheet nav a svg {
+  width: 18px;
+}
+.public-site .opening {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 38% 36%, #711d33a8, transparent 71%),
+    linear-gradient(120deg, #4f1022, #5b1226 50%, #360917);
+  color: var(--paper);
+  overflow: hidden;
+}
+.public-site .opening:before,
+.public-site .ink-foot:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/school/weave.svg");
+  opacity: 0.13;
+  mask-image: linear-gradient(68deg, #000 1%, transparent 33%, transparent 41%, #000 85%);
+  z-index: -1;
+}
+.public-site .opening .wrap {
+  min-height: clamp(545px, 43vw, 740px);
+  display: flex;
+  align-items: center;
+}
+.public-site .welcome {
+  width: 49%;
+  padding: 64px 0 70px;
+}
+.public-site .origin {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f8da9c;
+  margin-bottom: 32px;
+}
+.public-site .origin svg {
+  width: 39px;
+  margin-left: -3px;
+}
+.public-site .origin i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.public-site .welcome h1 {
+  font-size: clamp(78px, 7.8vw, 133px);
+  letter-spacing: -0.055em;
+  font-weight: 420;
+  line-height: 0.96;
+  color: var(--paper);
+}
+.public-site .welcome h1 em {
+  font-weight: 400;
+  color: #f7d894;
+  letter-spacing: -0.055em;
+}
+.public-site .welcome p {
+  max-width: 25em;
+  width: 92%;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  color: #fff4e8;
+  margin: 22px 0 34px;
+}
+.public-site .welcome .line-link {
+  color: var(--paper);
+  border-color: #ffffff75;
+}
+.public-site .welcome .line-link:hover {
+  color: var(--gold);
+}
+.public-site .opening-photo {
+  position: absolute;
+  inset: 0 0 0 46.5%;
+  overflow: hidden;
+  border-radius: 21% 0 0 21% / 63% 0 0 63%;
+  box-shadow:
+    -1px 0 #f4d18c,
+    -11px 0 #571224,
+    -12px 0 #e7bd72b5;
+  background: var(--maroon);
+}
+.public-site .opening-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ink-in 0.48s both;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.public-site .opening-photo figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px max(6vw, 32px) 32px 22%;
+  background: linear-gradient(transparent, #1a0717bb);
+  gap: 12px;
+  font: italic 440 clamp(20px, 1.65vw, 28px)/1.1 var(--serif);
+  letter-spacing: -0.02em;
+  color: white;
+}
+.public-site .opening-photo figcaption span {
+  padding-top: 7px;
+}
+.public-site .opening-photo figcaption div,
+.public-site.lightbox > div:last-of-type {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.public-site .opening-photo button,
+.public-site.lightbox > div button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+.public-site .opening-photo button:hover {
+  background: white;
+  color: var(--wine);
+}
+.public-site .opening-photo button svg {
+  width: 20px;
+}
+.public-site .quick {
+  border-bottom: 1px solid var(--hair);
+  background: #f8f2e8;
+}
+.public-site .quick .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: clamp(28px, 3vw, 49px);
+}
+.public-site .quick a {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  color: var(--wine);
+  padding: 5px clamp(20px, 3vw, 60px);
+  border-left: 1px solid #d5c8b3;
+}
+.public-site .quick a:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.public-site .quick a:last-child {
+  padding-right: 0;
+}
+.public-site .quick svg:first-child {
+  width: clamp(48px, 4.4vw, 70px);
+}
+.public-site .quick svg:last-child {
+  margin-left: auto;
+  transition: transform 0.25s;
+  width: 23px;
+}
+.public-site .quick b {
+  font: 520 clamp(25px, 2.1vw, 35px)/1.2 var(--serif);
+  letter-spacing: -0.04em;
+}
+.public-site .quick small {
+  display: block;
+  color: var(--slate);
+  font-size: clamp(14px, 1.02vw, 17px);
+}
+.public-site .quick a:hover svg:last-child {
+  transform: translate(4px, -4px);
+}
+.public-site .story-band,
+.public-site .feature,
+.public-site .updates,
+.public-site .levels,
+.public-site .admission-layout,
+.public-site .faq,
+.public-site .contact-layout,
+.public-site .sign-in {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 9%;
+  align-items: center;
+  padding-block: clamp(60px, 7vw, 125px);
+}
+.public-site .story-images {
+  position: relative;
+  padding: 0 11% 10% 0;
+}
+.public-site .story-images img:first-child {
+  aspect-ratio: 1.18;
+  object-fit: cover;
+  width: 100%;
+  object-position: 30% 54%;
+}
+.public-site .story-images img + img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 38%;
+  border: 8px solid var(--paper);
+  border-bottom: 0;
+  border-right: 0;
+}
+.public-site :is(.story-band, .feature, .family-space) h2 + p,
+.public-site .contact-layout h1 + p {
+  font-size: clamp(17px, 1.3vw, 21px);
+  max-width: 40em;
+  margin: 19px 0 27px;
+}
+.public-site .updates {
+  align-items: start;
+  border-top: 1px solid var(--hair);
+}
+.public-site .updates h2 {
+  margin-bottom: 26px;
+}
+.public-site article {
+  border-top: 1px solid var(--hair);
+  padding: 26px 0;
+}
+.public-site article time,
+.public-site .crumb {
+  color: #815b27;
+  font-weight: 650;
+  font-size: 13px;
+}
+.public-site article h3 {
+  margin: 10px 0 14px;
+}
+.public-site article p {
+  line-height: 1.8;
+}
+.public-site article a {
+  margin-top: 12px;
+}
+.public-site .family-space {
+  background: var(--sand);
+  padding: clamp(28px, 4vw, 66px);
+}
+.public-site .visit {
+  background: var(--sand);
+  border-top: 1px solid var(--hair);
+}
+.public-site .visit .wrap,
+.public-site .foot-end,
+.public-site .page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 54px 0;
+  flex-wrap: wrap;
+}
+.public-site .visit p,
+.public-site .foot-columns a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.public-site .visit p {
+  margin-top: 10px;
+}
+.public-site .ink-foot {
+  background: var(--maroon);
+  position: relative;
+  isolation: isolate;
+  color: #fef5e2;
+}
+.public-site .ink-foot:before {
+  opacity: 0.045;
+  mask-image: none;
+}
+.public-site .foot-columns {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr 1fr 1fr;
+  gap: 40px;
+  padding: 66px 0;
+  font-size: 15px;
+}
+.public-site .foot-columns > div {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  justify-items: start;
+}
+.public-site .foot-columns p {
+  color: #ecdacc;
+}
+.public-site .foot-columns h2 {
+  font: 550 22px/1.2 var(--serif);
+  color: var(--gold);
+  margin: 7px 0 3px;
+}
+.public-site .foot-columns .school-brand {
+  color: var(--paper);
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+.public-site .ink-foot .crest {
+  background: var(--paper);
+  padding: 2px;
+  width: 50px;
+  height: 50px;
+  border-radius: 3px;
+}
+.public-site .foot-columns a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.public-site .foot-columns svg {
+  width: 17px;
+}
+.public-site .foot-end {
+  padding: 23px 0;
+  border-top: 1px solid #ffffff36;
+  color: #efdfd3;
+  font-size: 14px;
+}
+.public-site .foot-end span:last-child {
+  font: italic 21px var(--serif);
+  color: var(--gold);
+}
+.public-site .page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: end;
+  border-bottom: 1px solid var(--hair);
+  padding: clamp(50px, 6vw, 95px) 0 42px;
+  gap: 26px;
+}
+.public-site .page-head p {
+  max-width: 42ch;
+  justify-self: end;
+  font-size: clamp(17px, 1.35vw, 22px);
+  margin-bottom: 5px;
+}
+.public-site .page-head > div {
+  min-width: 0;
+}
+.public-site .page-head h1 {
+  margin-top: 14px;
+}
+.public-site a.crumb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+.public-site a.crumb:hover {
+  text-decoration: underline;
+}
+.public-site .feature {
+  gap: 7%;
+  padding-block: 5vw;
+}
+.public-site .feature img,
+.public-site .levels > img,
+.public-site .admission-layout img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1.28;
+}
+.public-site .reverse {
+  grid-template-columns: 1fr 1.15fr;
+  padding-top: 0;
+}
+.public-site .reverse img {
+  order: 1;
+}
+.public-site .levels {
+  grid-template-columns: 0.94fr 1fr;
+  align-items: start;
+  padding-top: 4.7vw;
+  gap: 7%;
+}
+.public-site .levels > img {
+  position: sticky;
+  top: 125px;
+  aspect-ratio: 0.96;
+  object-position: 25% center;
+}
+.public-site .levels section + section {
+  padding-top: 36px;
+  border-top: 1px solid var(--hair);
+  margin-top: 38px;
+}
+.public-site .levels section b {
+  font-size: 15px;
+  display: block;
+  margin: 6px 0 15px;
+  color: #865e2b;
+}
+.public-site .levels section p {
+  font-size: 17px;
+}
+.public-site .levels .line-link,
+.public-site .admission-layout .line-link,
+.public-site .faq .action,
+.public-site address a {
+  margin-top: 20px;
+}
+.public-site .admission-layout {
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding-block: 4.5vw;
+}
+.public-site .admission-layout img {
+  aspect-ratio: 1.22;
+  object-position: 50% 34%;
+}
+.public-site .stage,
+.public-site .faq summary,
+.public-site .gallery-list span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.public-site .stage {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.public-site .stage:first-child {
+  padding-top: 0;
+}
+.public-site .stage svg {
+  transition: transform 0.2s;
+  color: var(--wine);
+}
+.public-site .stage:hover svg {
+  transform: translateX(5px);
+}
+.public-site .stage h2 {
+  font-size: clamp(30px, 2.8vw, 46px);
+}
+.public-site .faq {
+  border-top: 1px solid var(--hair);
+  align-items: start;
+  grid-template-columns: 0.7fr 1fr;
+  gap: 6%;
+}
+.public-site .faq details {
+  border-bottom: 1px solid var(--hair);
+  padding: 18px 0;
+}
+.public-site .faq summary {
+  font-size: clamp(17px, 1.35vw, 20px);
+  color: var(--wine);
+  font-weight: 550;
+  min-height: 44px;
+}
+.public-site .faq summary::-webkit-details-marker {
+  display: none;
+}
+.public-site .faq details[open] svg {
+  transform: rotate(45deg);
+}
+.public-site .faq p {
+  margin: 8px 26px 8px 0;
+}
+.public-site .gallery-list {
+  columns: 3;
+  column-gap: 26px;
+  padding: 45px 0;
+}
+.public-site .gallery-list button {
+  display: inline-block;
+  vertical-align: top;
+  break-inside: avoid;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 28px;
+}
+.public-site .gallery-list img {
+  width: 100%;
+  background: #faf1dc;
+  transition: opacity 0.22s;
+}
+.public-site .gallery-list button:hover img {
+  opacity: 0.89;
+}
+.public-site .gallery-list span {
+  font: 500 22px var(--serif);
+  padding: 16px 0 8px;
+  color: var(--wine);
+}
+.public-site.lightbox {
+  max-width: min(95vw, 960px);
+  padding: 25px;
+  border: 0;
+  border-radius: 4px;
+}
+.public-site.lightbox img {
+  max-height: 70dvh;
+  object-fit: contain;
+  margin: auto;
+}
+.public-site.lightbox h2 {
+  font-size: 25px;
+  padding-right: 25px;
+}
+.public-site.lightbox > div:last-of-type {
+  justify-content: space-between;
+}
+.public-site.lightbox > div button {
+  border-color: var(--hair);
+}
+.public-site .news-list {
+  border: 0;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 7%;
+  padding-top: 4vw;
+}
+.public-site .contact-layout {
+  padding-block: 5.5vw;
+  grid-template-columns: 0.89fr 1.11fr;
+  gap: 6%;
+  align-items: start;
+}
+.public-site .contact-layout section {
+  margin-top: 28px;
+}
+.public-site .office-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin: 15px 0 28px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: var(--wine);
+}
+.public-site address {
+  font-style: normal;
+  padding: 36px 0;
+  border-top: 1px solid var(--hair);
+}
+.public-site address h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+.public-site .paper {
+  padding: clamp(22px, 3vw, 48px);
+  background: #f6f0e5;
+  border-top: 3px solid var(--wine);
+}
+.public-site .paper form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.public-site .paper form h2 + p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin-top: -5px;
+  margin-bottom: 4px;
+}
+.public-site .paper form > div > label {
+  line-height: 1.4;
+}
+.public-site .paper form :is(input, textarea, select) {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.public-site .paper form :is(input, select) {
+  min-height: 50px;
+}
+.public-site .paper form [aria-invalid="true"] + p,
+.public-site .paper form [role="alert"] {
+  color: #a5162e;
+  line-height: 1.4;
+}
+.public-site .paper form input:focus-visible,
+.public-site .paper form textarea:focus-visible {
+  outline-offset: 2px;
+}
+.public-site .paper form button.action {
+  justify-content: center;
+}
+.public-site .sign-panel form input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--wine);
+}
+.public-site .sign-panel form label:has(input[type="checkbox"]) {
+  min-height: 42px;
+}
+.public-site .sign-panel form + div {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.public-site .paper form > * {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.public-site .paper form > div:nth-of-type(3),
+.public-site .paper form > div:nth-of-type(4) {
+  grid-column: auto;
+  min-width: 0;
+}
+.public-site :where(input, textarea, select) {
+  border-radius: 4px;
+  background: white;
+  font-size: 16px;
+  border: 1px solid var(--input);
+}
+.public-site :where(input, textarea, select)[aria-invalid="true"] {
+  border-color: #b2162d;
+}
+.public-site .paper h2 {
+  font-size: 36px;
+}
+.public-site .sign-in {
+  gap: 6%;
+  max-width: 1120px;
+  padding-block: 5vw;
+}
+.public-site .sign-photo img {
+  width: 100%;
+  height: clamp(520px, 65vh, 690px);
+  object-fit: cover;
+  object-position: 24% 50%;
+  border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+}
+.public-site .sign-panel {
+  max-width: 440px;
+  width: 100%;
+  margin-inline: auto;
+}
+.public-site .eyebrow {
+  display: block;
+  color: #80541f;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+.public-site .sign-panel h1 {
+  font-size: clamp(42px, 4.2vw, 64px);
+}
+.public-site .sign-panel p {
+  font-size: 16px;
+}
+.public-site .sign-panel form + div button {
+  min-height: 44px;
+}
+.public-site .sign-help {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.public-site .sign-help a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 1800px) {
+  .public-site .opening-photo {
+    left: 49%;
+  }
+}
+@media (max-width: 1180px) {
+  .public-site .wrap {
+    width: 91%;
+  }
+  .public-site .mast nav {
+    gap: 18px;
+  }
+  .public-site .mast-inner {
+    gap: 18px;
+    height: 82px;
+  }
+  .public-site .quick a {
+    padding-inline: 19px;
+    gap: 13px;
+  }
+  .public-site .quick small {
+    font-size: 13px;
+  }
+  .public-site .opening-photo figcaption {
+    padding: 65px 24px 24px 22%;
+  }
+  .public-site .foot-columns {
+    grid-template-columns: 1.25fr 0.75fr 1fr 1.1fr;
+    gap: 20px;
+  }
+  .public-site .foot-columns .school-brand {
+    font-size: 21px;
+  }
+}
+@media (max-width: 1060px) {
+  .public-site .mast nav {
+    display: none;
+  }
+  .public-site .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--wine);
+    margin-right: -8px;
+  }
+  .public-site .mast-tools {
+    gap: 12px;
+  }
+  .public-site .welcome h1 {
+    font-size: 7.8vw;
+  }
+  .public-site .opening .wrap {
+    min-height: 0;
+  }
+  .public-site .welcome {
+    padding: 48px 0 54px;
+    width: 47%;
+  }
+  .public-site .welcome p {
+    font-size: 16px;
+  }
+  .public-site .origin {
+    font-size: 11px;
+    margin-bottom: 24px;
+    gap: 8px;
+  }
+  .public-site .quick a {
+    gap: 12px;
+  }
+  .public-site .quick svg:last-child {
+    display: none;
+  }
+  .public-site .quick svg:first-child {
+    width: 43px;
+  }
+  .public-site .quick b {
+    font-size: 24px;
+  }
+  .public-site .foot-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+  .public-site .paper form > div:nth-of-type(n) {
+    grid-column: 1/-1;
+  }
+  .public-site .contact-layout {
+    gap: 4%;
+  }
+  .public-site .contact-layout .actions {
+    gap: 12px;
+  }
+  .public-site .gallery-list {
+    columns: 2;
+  }
+  .public-site .action {
+    padding: 0 18px;
+    font-size: 15px;
+    gap: 12px;
+  }
+  .public-site .line-link {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .public-site .sign-in {
+    grid-template-columns: 0.8fr 1fr;
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .public-site .quick a {
+    align-items: flex-start;
+    padding-inline: 14px;
+  }
+  .public-site .quick a:first-child {
+    padding-left: 0;
+  }
+  .public-site .quick a:last-child {
+    padding-right: 0;
+  }
+  .public-site .quick svg:first-child {
+    margin-top: 5px;
+  }
+  .public-site .quick b {
+    font-size: clamp(21px, 2.65vw, 24px);
+  }
+  .public-site .page-head h1 {
+    font-size: clamp(39px, 5.1vw, 54px);
+  }
+}
+@media (max-width: 760px) {
+  .public-site .wrap {
+    width: 89%;
+  }
+  .public-site .mast-inner {
+    height: 74px;
+    gap: 4px;
+  }
+  .public-site .mast-tools {
+    gap: 7px;
+  }
+  .public-site .portal-link {
+    min-height: 43px;
+    gap: 7px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .public-site .portal-link > span:first-letter {
+    text-transform: uppercase;
+  }
+  .public-site .portal-link svg {
+    width: 16px;
+  }
+  .public-site .optional {
+    display: none;
+  }
+  .school-brand {
+    font-size: clamp(20px, 4.7vw, 26px);
+    gap: 7px;
+  }
+  .school-brand .crest {
+    width: 46px;
+    height: 46px;
+  }
+  .public-site .welcome {
+    width: 100%;
+    padding: 38px 0 42px;
+  }
+  .public-site .opening-photo {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1.22;
+    border-radius: 52% 52% 0 0/12% 12% 0 0;
+    margin-top: 8px;
+    box-shadow:
+      0 -1px var(--gold),
+      0 -7px #591527,
+      0 -8px #f7cf8888;
+  }
+  .public-site .welcome h1 {
+    font-size: clamp(55px, 15.8vw, 89px);
+    line-height: 0.98;
+  }
+  .public-site .opening:before {
+    mask-image: linear-gradient(240deg, black, transparent 58%);
+  }
+  .public-site .opening-photo figcaption {
+    padding: 55px 5.5% 18px;
+    font-size: 20px;
+  }
+  .public-site .origin {
+    gap: 8px;
+    font-size: 10px;
+    margin-bottom: 19px;
+    letter-spacing: 0.15em;
+  }
+  .public-site .origin svg {
+    width: 32px;
+  }
+  .public-site .welcome p {
+    margin: 14px 0 21px;
+    max-width: 33em;
+    width: 100%;
+  }
+  .public-site .actions {
+    gap: 23px;
+  }
+  .public-site .quick .wrap {
+    grid-template-columns: 1fr;
+    padding-block: 6px;
+  }
+  .public-site .quick a {
+    padding: 19px 0;
+    border-left: none;
+    gap: 19px;
+  }
+  .public-site .quick a + a {
+    border-top: 1px solid var(--hair);
+  }
+  .public-site .quick svg:last-child {
+    display: block;
+  }
+  .public-site .quick svg:first-child {
+    width: 52px;
+  }
+  .public-site .quick b {
+    font-size: 26px;
+  }
+  .public-site .quick small {
+    font-size: 14px;
+  }
+  .public-site .story-band,
+  .public-site .feature,
+  .public-site .updates,
+  .public-site .levels,
+  .public-site .admission-layout,
+  .public-site .faq,
+  .public-site .contact-layout,
+  .public-site .sign-in {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 0;
+  }
+  .public-site .levels > img {
+    position: static;
+    aspect-ratio: 1.6;
+  }
+  .public-site .levels {
+    padding-top: 26px;
+  }
+  .public-site .feature.reverse {
+    padding-top: 0;
+  }
+  .public-site .reverse img {
+    order: 0;
+  }
+  .public-site .page-head {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 35px 0 27px;
+    gap: 14px;
+  }
+  .public-site .page-head > div,
+  .public-site .page-head p {
+    justify-self: start;
+    max-width: 100%;
+  }
+  .public-site .page-head h1 {
+    margin-top: 16px;
+  }
+  .public-site h1 {
+    font-size: clamp(42px, 10.5vw, 63px);
+  }
+  .public-site h2 {
+    font-size: 35px;
+  }
+  .public-site .foot-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 18px;
+    padding: 42px 0;
+  }
+  .public-site .foot-columns > div:first-child,
+  .public-site .foot-columns > div:last-child {
+    grid-column: 1/-1;
+  }
+  .public-site .foot-columns h2 {
+    font-size: 20px;
+  }
+  .public-site .foot-end {
+    gap: 12px;
+  }
+  .public-site .foot-columns .school-brand {
+    font-size: 25px;
+  }
+  .public-site .visit .wrap {
+    padding: 35px 0;
+    gap: 20px;
+  }
+  .public-site .visit p {
+    font-size: 14px;
+  }
+  .public-site .gallery-list {
+    column-gap: 13px;
+    padding: 22px 0;
+  }
+  .public-site .gallery-list span {
+    font-size: 18px;
+    line-height: 1.14;
+    gap: 5px;
+    padding-top: 10px;
+  }
+  .public-site .gallery-list button {
+    margin-bottom: 14px;
+  }
+  .public-site .gallery-list svg {
+    width: 15px;
+    flex-shrink: 0;
+  }
+  .public-site .sign-photo {
+    display: none;
+  }
+  .public-site .sign-panel {
+    padding-block: 12px 26px;
+  }
+  .public-site .contact-layout section {
+    margin: 0;
+    display: contents;
+  }
+  .public-site .contact-layout {
+    gap: 16px;
+  }
+  .public-site .contact-layout h1 + p {
+    margin: 0;
+  }
+  .public-site .contact-layout address {
+    order: 3;
+    margin-top: 18px;
+    padding-bottom: 0;
+  }
+  .public-site .office-mail {
+    margin: 0 0 10px;
+  }
+  .public-site .paper {
+    margin-inline: 0;
+    padding: 20px 16px;
+  }
+  .public-site .sign-help a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .public-site .contact-layout .office-mail {
+    margin: 0 0 8px;
+    justify-self: start;
+  }
+  .public-site .paper h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 460px) {
+  .public-site .mast .school-brand span {
+    max-width: 87px;
+  }
+  .public-site .mast .school-brand em {
+    display: block;
+  }
+  .public-site .mast .school-brand {
+    font-size: 21px;
+    line-height: 0.93;
+  }
+  .public-site .mast .school-brand .crest {
+    width: 50px;
+    height: 50px;
+  }
+  .public-site .mast .school-brand span {
+    padding-top: 6px;
+  }
+  .public-site .welcome {
+    padding: 29px 0 30px;
+  }
+  .public-site .opening-photo {
+    aspect-ratio: 1.14;
+  }
+  .public-site .opening-photo figcaption {
+    font-size: 18px;
+  }
+  .public-site .welcome .action {
+    min-height: 48px;
+  }
+  .public-site .foot-columns {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .public-site .gallery-list {
+    columns: 1;
+  }
+  .public-site .gallery-list span {
+    font-size: 20px;
+  }
+  .public-site .sign-panel form + div {
+    font-size: 13px;
+  }
+  .public-site .actions {
+    gap: 14px;
+  }
+  .public-site .action {
+    padding: 0 14px;
+    gap: 7px;
+  }
+  .public-site .origin {
+    font-size: 9px;
+  }
+  .public-site .opening-photo figcaption span {
+    max-width: 52%;
+  }
+  .public-site .welcome h1 {
+    font-size: 15.7vw;
+  }
+  .public-site .foot-end {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

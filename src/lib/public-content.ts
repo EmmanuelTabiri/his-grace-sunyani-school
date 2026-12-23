@@ -1,43 +1,34 @@
-import classroom from '@/assets/classroom.jpg';
-import science from '@/assets/science.jpg';
-import sports from '@/assets/sports.jpg';
-import welcome from '@/assets/classroom-welcome.webp.asset.json';
+import { classroomUrl, photoSet } from "@/lib/school-photos";
 
-export type PublicImage = {
-  src: string;
-  alt: string;
-  caption?: string;
-  category?: string;
-  illustrative: boolean;
+export const classroomPhoto = {
+  src: classroomUrl,
+  alt: "Pupils at their desks in a His Grace Academy classroom",
 };
-
-/*
- * Replace illustrative website imagery here, one entry at a time.
- * When supplying a real school photograph, set illustrative to false and update
- * its alt text and caption to describe that confirmed photograph accurately.
- * Owner-supplied gallery photographs remain separate in gallery-images.ts.
- */
-export const publicImages = {
-  homeHero: {
-     src: welcome.url,
-     alt: 'Pupils seated at classroom desks at His Grace Academy',
-     illustrative: false,
-  },
-  aboutClassroom: {
-    src: classroom,
-    alt: 'Illustrative image of a Ghanaian classroom with pupils taking part in a lesson; not a photograph of His Grace Academy',
-    illustrative: true,
-  },
-} satisfies Record<string, PublicImage>;
-
-export const schoolImages: PublicImage[] = [
-  { src: classroom, category: 'Learning', caption: 'Curiosity in the classroom', alt: 'Illustrative image of Ghanaian pupils raising their hands during a lesson; not a photograph of His Grace Academy', illustrative: true },
-  { src: science, category: 'Discovery', caption: 'Exploring through science', alt: 'Illustrative image of Ghanaian students working with science equipment; not a photograph of His Grace Academy', illustrative: true },
-  { src: sports, category: 'Togetherness', caption: 'Room to play and grow', alt: 'Illustrative image of Ghanaian pupils playing football; not a photograph of His Grace Academy', illustrative: true },
-];
-
 export const learningStages = [
-  { title: 'Early years', detail: 'Enquire about nursery and kindergarten places.', number: '01' },
-  { title: 'Primary', detail: 'Enquire about primary classes and subject options.', number: '02' },
-  { title: 'Junior high', detail: 'Enquire about junior high places and learning support.', number: '03' },
+  {
+    title: "Early years",
+    range: "Nursery & kindergarten",
+    description:
+      "Starting school for the first time? Talk with us about settling in, the daily routine and which class will suit your child.",
+  },
+  {
+    title: "Primary",
+    range: "Basic 1 – 6",
+    description:
+      "Ask about the subjects your child will study, what to bring on the first day and how to follow classwork at home.",
+  },
+  {
+    title: "Junior high",
+    range: "JHS 1 – 3",
+    description:
+      "Meet the school team to discuss the move to junior high, subject choices and how teachers share progress with families.",
+  },
 ];
+export const topics = [
+  "General enquiry",
+  "School visit",
+  "Admissions",
+  ...learningStages.map((s) => s.title),
+  "Portal support",
+];
+export { photoSet };
