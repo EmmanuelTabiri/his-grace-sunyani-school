@@ -1,0 +1,58 @@
+[
+  {
+    "capability": "Website visuals",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Apply slideshow, swipeable gallery and motion styles",
+    "status": "verified",
+    "next_action": "None; slideshow, pause, reduced motion, gallery controls, drag, keyboard, focus return and mobile menu verified in browser"
+  },
+  {
+    "capability": "Schema and records",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Keep the existing Lovable Cloud instance and every stored record; do not run bundled migrations",
+    "status": "verified",
+    "next_action": "None; all 17 public school collections have identical before/after record fingerprints"
+  },
+  {
+    "capability": "Auth identities and authorization",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Keep existing sign-in, roles, permissions and integration files",
+    "status": "preserved",
+    "next_action": "No migration or replacement needed"
+  },
+  {
+    "capability": "Uploaded file bytes",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Reuse the existing hosted school photographs, fonts and crest",
+    "status": "preserved",
+    "next_action": "No migration or replacement needed"
+  },
+  {
+    "capability": "External providers, endpoints, callbacks and webhooks",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Keep current email, enquiry and public event flows",
+    "status": "preserved",
+    "next_action": "No migration or replacement needed"
+  },
+  {
+    "capability": "Schedules and secrets",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Leave current configuration unchanged",
+    "status": "preserved",
+    "next_action": "No migration or replacement needed"
+  },
+  {
+    "capability": "Cutover",
+    "source": "Uploaded update for the existing school project",
+    "outcome": "Preview only; publishing remains the owner\u2019s action",
+    "status": "preserved",
+    "next_action": "No migration or replacement needed"
+  },
+  {
+    "capability": "Verification",
+    "source": "Current project and running preview",
+    "outcome": "56 existing tests passed; seven public pages, sign-in and 17 administrator portal sections loaded successfully",
+    "status": "verified",
+    "next_action": "No transaction or other-role checks needed for this visual-only change; those flows were left unchanged"
+  }
+]

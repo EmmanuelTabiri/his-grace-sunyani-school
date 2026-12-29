@@ -1,5 +1,7 @@
 import { smallPhoto } from "@/lib/school-photos";
 import { createFileRoute } from "@tanstack/react-router";
+import { usePhotoStrip } from "@/hooks/use-photo-strip";
+import { PhotoStrip } from "@/components/PhotoStrip";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
 import { SiteLayout, PageHeader, meta, AdmissionsCTA } from "@/components/SiteLayout";
@@ -10,10 +12,11 @@ export const Route = createFileRoute("/gallery")({
   head: () => meta("Gallery", "Courtyard performances, celebrations and school photographs."),
   component: Gallery,
 });
+type Selection = { index: number; trigger: HTMLButtonElement };
+
 function Gallery() {
-  const [at, setAt] = useState<number | null>(null);
-  const shift = (d: number) => setAt((i) => ((i ?? 0) + images.length + d) % images.length);
-  const photo = at === null ? null : images[at];
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const [open, setOpen] = useState(false);
   return (
     <SiteLayout>
       <PageHeader
@@ -26,51 +29,61 @@ function Gallery() {
           <button
             type="button"
             aria-label={"Enlarge " + p.caption}
-            key={p.src}
-            onClick={() => setAt(i)}
+            key={p.caption}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              setSelected({ index: i, trigger: event.currentTarget });
+              setOpen(true);
+            }}
           >
-            <img
-              src={smallPhoto(p.src)}
-              alt={p.alt}
-              loading={i > 2 ? "lazy" : "eager"}
-            />
-            <span>
+            <span className="gallery-frame">
+              <img
+                src={smallPhoto(p.src)}
+                alt={p.alt}
+                loading={i > 2 ? "lazy" : "eager"}
+              />
+            </span>
+            <span className="gallery-caption">
               {p.caption}
               <Expand size={18} />
             </span>
           </button>
         ))}
       </div>
-      <Dialog
-        open={photo !== null}
-        onOpenChange={(v) => {
-          if (!v) setAt(null);
-        }}
-      >
-        <DialogContent
-          className="public-site lightbox"
-          aria-describedby={undefined}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") shift(1);
-            if (e.key === "ArrowLeft") shift(-1);
-          }}
-        >
-          <DialogTitle>{photo?.caption}</DialogTitle>
-          {photo && <img src={photo.src} alt={photo.alt} />}
-          <div>
-            <button aria-label="Previous image" onClick={() => shift(-1)}>
-              <ArrowLeft />
-            </button>
-            <span aria-live="polite">
-              {(at ?? 0) + 1} / {images.length}
-            </span>
-            <button aria-label="Next image" onClick={() => shift(1)}>
-              <ArrowRight />
-            </button>
-          </div>
-        </DialogContent>
+      <Dialog open={open} onOpenChange={setOpen}>
+        {selected && <PhotoViewer {...selected} onClosed={() => setSelected(null)} />}
       </Dialog>
       <AdmissionsCTA />
     </SiteLayout>
+  );
+}
+
+function PhotoViewer({ index, trigger, onClosed }: Selection & { onClosed: () => void }) {
+  const strip = usePhotoStrip(index);
+  return (
+    <DialogContent
+      className="public-site lightbox"
+      aria-describedby={undefined}
+      onKeyDown={strip.arrowKeys}
+      onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        trigger.focus({ preventScroll: true });
+        onClosed();
+      }}
+    >
+      <DialogTitle>{images[strip.current]?.caption}</DialogTitle>
+      <PhotoStrip strip={strip} photos={images} />
+      <div className="gallery-controls">
+        <button type="button" aria-label="Previous image" onClick={() => strip.api?.scrollPrev()}>
+          <ArrowLeft />
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          {strip.current + 1} / {images.length}
+        </span>
+        <button type="button" aria-label="Next image" onClick={() => strip.api?.scrollNext()}>
+          <ArrowRight />
+        </button>
+      </div>
+    </DialogContent>
   );
 }

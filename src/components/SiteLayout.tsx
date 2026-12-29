@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, ArrowRight, ArrowUpRight, MessageCircle, MapPin } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { schoolWhatsAppUrl } from "@/lib/whatsapp";
@@ -30,6 +30,29 @@ export function Brand() {
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!main.current || typeof IntersectionObserver === "undefined") return;
+    // Leave content visible in server HTML and when scripting or motion is disabled.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("arrived");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -24px" },
+    );
+    main.current
+      .querySelectorAll(
+        ".story-band, .updates>section, .feature, .levels section, .faq, .visit .wrap, .gallery-list button, .news-list>section",
+      )
+      .forEach((el) => {
+        if (el.getBoundingClientRect().top >= window.innerHeight) observer.observe(el);
+      });
+    return () => observer.disconnect();
+  }, [pathname]);
   const auth = ["/auth", "/reset-password"].includes(pathname);
   return (
     <div className="public-site">
@@ -89,7 +112,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main id="main-content" tabIndex={-1}>
+      <main ref={main} id="main-content" tabIndex={-1}>
         {children}
       </main>
       <footer className="ink-foot">

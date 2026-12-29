@@ -1,12 +1,12 @@
 import { schoolPhotos } from "@/lib/school-photos";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { SchoolSlideshow } from "@/components/SchoolSlideshow";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteLayout, meta } from "@/components/SiteLayout";
 import { PublicNews } from "@/components/PublicNews";
 import { Engraving } from "@/components/Engraving";
 import { galleryImages } from "@/lib/gallery-images";
-import { classroomPhoto, photoSet } from "@/lib/public-content";
+import { classroomPhoto } from "@/lib/public-content";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -17,46 +17,6 @@ export const Route = createFileRoute("/")({
     ),
   component: Home,
 });
-const slides = [
-  { ...galleryImages[8]!, caption: "A dance in the courtyard", y: "26%" },
-  { ...classroomPhoto, caption: "Inside the classroom", y: "58%" },
-  { ...galleryImages[1]!, caption: "A proud moment", y: "39%" },
-  { ...galleryImages[4]!, caption: "Together in rhythm", y: "50%" },
-];
-function Album() {
-  const [active, setActive] = useState(0);
-  const slide = slides[active]!;
-  return (
-    <figure className="opening-photo" aria-label="Photographs from His Grace Academy">
-      <img
-        key={slide.src}
-        src={slide.src}
-        alt={slide.alt}
-        srcSet={photoSet(slide.src)}
-        sizes="(max-width:760px) 100vw, 57vw"
-        style={{ objectPosition: "50% " + slide.y }}
-        fetchPriority="high"
-      />
-      <figcaption>
-        <span aria-live="polite">{slide.caption}</span>
-        <div>
-          <button
-            aria-label="Previous photograph"
-            onClick={() => setActive((active + slides.length - 1) % slides.length)}
-          >
-            <ArrowLeft />
-          </button>
-          <button
-            aria-label="Next photograph"
-            onClick={() => setActive((active + 1) % slides.length)}
-          >
-            <ArrowRight />
-          </button>
-        </div>
-      </figcaption>
-    </figure>
-  );
-}
 const paths = [
   { to: "/academics", icon: "book", title: "Academics", text: "Explore our classes" },
   { to: "/news", icon: "calendar", title: "News & events", text: "Read the latest from school" },
@@ -91,7 +51,7 @@ function Home() {
             </div>
           </div>
         </div>
-        <Album />
+        <SchoolSlideshow />
       </section>
       <div className="quick">
         <nav className="wrap" aria-label="Quick links">

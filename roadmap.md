@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Apply the December 29 photo and motion update; verify pages and unchanged school records
 - [x] Apply the uploaded redesign source (public pages and portal) on top of the existing records, accounts and access rules
 - [x] Accountant role: fees, payments and school shop sales with receipts; administrator shares access
 - [x] Publish the approved End of First Term story on Home and News & Events, preserving private announcements

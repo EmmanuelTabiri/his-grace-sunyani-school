@@ -331,28 +331,15 @@ select {
     -12px 0 #e7bd72b5;
   background: var(--maroon);
 }
-.public-site .opening-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: ink-in 0.48s both;
-}
-@keyframes ink-in {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
 .public-site .opening-photo figcaption {
+  pointer-events: none;
   position: absolute;
   inset: auto 0 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 80px max(6vw, 32px) 32px 22%;
-  background: linear-gradient(transparent, #1a0717bb);
+  background: linear-gradient(transparent, #1a0717ca);
   gap: 12px;
   font: italic 440 clamp(20px, 1.65vw, 28px)/1.1 var(--serif);
   letter-spacing: -0.02em;
@@ -375,6 +362,9 @@ select {
   border-radius: 50%;
   width: 46px;
   height: 46px;
+}
+.public-site .opening-photo button:focus-visible {
+  outline-color: white;
 }
 .public-site .opening-photo button:hover {
   background: white;
@@ -669,7 +659,7 @@ select {
 }
 .public-site .stage,
 .public-site .faq summary,
-.public-site .gallery-list span {
+.public-site .gallery-list .gallery-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -733,12 +723,9 @@ select {
 .public-site .gallery-list img {
   width: 100%;
   background: #faf1dc;
-  transition: opacity 0.22s;
+  transform-origin: center;
 }
-.public-site .gallery-list button:hover img {
-  opacity: 0.89;
-}
-.public-site .gallery-list span {
+.public-site .gallery-list .gallery-caption {
   font: 500 22px var(--serif);
   padding: 16px 0 8px;
   color: var(--wine);
@@ -750,7 +737,8 @@ select {
   border-radius: 4px;
 }
 .public-site.lightbox img {
-  max-height: 70dvh;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   margin: auto;
 }
@@ -1220,7 +1208,7 @@ select {
     column-gap: 13px;
     padding: 22px 0;
   }
-  .public-site .gallery-list span {
+  .public-site .gallery-list .gallery-caption {
     font-size: 18px;
     line-height: 1.14;
     gap: 5px;
@@ -1312,7 +1300,7 @@ select {
   .public-site .gallery-list {
     columns: 1;
   }
-  .public-site .gallery-list span {
+  .public-site .gallery-list .gallery-caption {
     font-size: 20px;
   }
   .public-site .sign-panel form + div {
@@ -1345,5 +1333,311 @@ select {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Uploaded photo and motion update. */
+/* The frame and controls stay still while the photographs travel underneath. */
+.public-site .photo-window {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.public-site .photo-window:active {
+  cursor: grabbing;
+}
+.public-site .photo-track {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.public-site .photo-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow: hidden;
+  height: 100%;
+}
+.public-site .photo-slide img {
+  display: block;
+  pointer-events: none;
+}
+.public-site .opening-photo {
+  isolation: isolate;
+}
+.public-site .opening-photo .photo-window {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.public-site .opening-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.public-site .photo-controls {
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+.public-site .opening-photo .photo-caption {
+  min-width: 0;
+  text-shadow: 0 1px 5px #1a0717aa;
+  text-wrap: balance;
+}
+.public-site .opening-photo .photo-caption em {
+  display: block;
+}
+.public-site .opening-photo button {
+  position: relative;
+  background-color: #2206132e;
+  color: #fff;
+  border-color: #fff9;
+}
+.public-site .opening-photo .photo-play svg:not(.photo-clock) {
+  width: 15px;
+  height: 15px;
+}
+.public-site .opening-photo .photo-clock {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  transform: rotate(-90deg);
+  color: var(--gold);
+  pointer-events: none;
+}
+.public-site .opening-photo .photo-play[aria-label="Play slideshow"] svg {
+  margin-left: 2px;
+}
+.public-site .opening-photo button:is(:hover, :focus-visible) {
+  color: var(--wine);
+  background: var(--paper);
+}
+.public-site .opening-photo button:focus-visible {
+  outline-color: var(--gold);
+}
+.public-site .gallery-frame {
+  overflow: hidden;
+  display: block;
+}
+.public-site.lightbox {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(94vw, 960px);
+  width: round(down, min(94vw, 960px), 2px);
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+.public-site.lightbox .photo-window {
+  height: clamp(120px, min(65dvh, 68vw), 655px);
+  background: #f5efe5;
+  border-radius: 2px;
+}
+.public-site.lightbox .photo-track {
+  gap: 16px;
+}
+.public-site.lightbox .gallery-controls {
+  font-variant-numeric: tabular-nums;
+  color: var(--wine);
+}
+.public-site.lightbox .gallery-controls button:is(:hover, :focus-visible) {
+  background: var(--sand);
+}
+.public-site.lightbox > button.absolute {
+  width: 42px;
+  height: 42px;
+  top: 11px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+.public-site .opening-photo figcaption {
+    padding: 70px 20px 24px 19%;
+    font-size: 19px;
+  }
+.public-site .opening-photo .photo-controls {
+    gap: 7px;
+  }
+}
+@media (max-width: 600px) {
+.public-site.lightbox {
+    padding: 18px 14px;
+  }
+.public-site.lightbox .photo-window {
+    height: min(56dvh, 110vw);
+  }
+.public-site.lightbox h2 {
+    padding-right: 34px;
+    font-size: 23px;
+  }
+.public-site.lightbox > button.absolute {
+    top: 8px;
+    right: 5px;
+  }
+.public-site .opening-photo .photo-controls {
+    gap: 7px;
+  }
+.public-site .opening-photo button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 365px) {
+.public-site .opening-photo figcaption {
+    font-size: 17px;
+    gap: 7px;
+    padding-inline: 5%;
+  }
+.public-site .opening-photo .photo-controls {
+    gap: 5px;
+  }
+}
+@keyframes photo-progress {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes caption-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes school-arrival {
+  from {
+    opacity: 0.12;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes section-arrival {
+  from {
+    opacity: 0.16;
+    transform: translateY(19px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+.public-site {
+    --rise-ease: cubic-bezier(0.22, 0.72, 0.24, 1);
+  }
+.public-site .photo-clock circle {
+    stroke-dasharray: 1;
+    animation: photo-progress var(--slide-interval) linear both;
+  }
+.public-site .photo-caption em {
+    animation: caption-arrival 0.32s var(--rise-ease) 0.075s backwards;
+  }
+.public-site .welcome > * {
+    animation: school-arrival 0.65s var(--rise-ease) backwards;
+  }
+.public-site .welcome h1 {
+    animation-delay: 60ms;
+  }
+.public-site .welcome p {
+    animation-delay: 125ms;
+  }
+.public-site .welcome .actions {
+    animation-delay: 185ms;
+  }
+.public-site .page-head,
+  .public-site .contact-layout > section,
+  .public-site .sign-panel {
+    animation: school-arrival 0.45s var(--rise-ease) backwards;
+  }
+.public-site .arrived {
+    animation: section-arrival 0.6s var(--rise-ease) backwards;
+  }
+.public-site .updates > section:nth-child(2).arrived {
+    animation-delay: 0.075s;
+  }
+.public-site .opening-photo button,
+  .public-site :is(.action, .portal-link, .btn-primary) {
+    transition:
+      color 0.2s,
+      background-color 0.22s,
+      transform 0.28s var(--rise-ease);
+  }
+.public-site .opening-photo button:active,
+  .public-site :is(.action, .portal-link, .btn-primary):active {
+    transform: scale(0.96);
+  }
+.public-site .quick a svg:first-child {
+    transition: transform 0.34s var(--rise-ease);
+  }
+.public-site .quick a b {
+    transition: color 0.24s;
+  }
+.public-site .gallery-frame img {
+    transition: transform 0.65s var(--rise-ease);
+  }
+.public-site .gallery-list button svg {
+    transition: transform 0.32s var(--rise-ease);
+  }
+.public-site .faq summary svg {
+    transition: transform 0.26s var(--rise-ease);
+  }
+.public-site .faq details[open] p {
+    animation: caption-arrival 0.35s var(--rise-ease);
+  }
+.public-site.menu-sheet nav a {
+    animation: caption-arrival 0.3s var(--rise-ease) 0.09s backwards;
+  }
+.public-site :is(input, textarea, select) {
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+@supports (interpolate-size: allow-keywords) {
+.public-site .faq details {
+      interpolate-size: allow-keywords;
+    }
+.public-site .faq details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.28s ease,
+        content-visibility 0.28s allow-discrete;
+    }
+.public-site .faq details[open]::details-content {
+      block-size: auto;
+    }
+}
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.public-site .quick a:hover svg:first-child {
+    transform: translateY(-3px);
+  }
+.public-site .quick a:hover b {
+    color: #8e3443;
+  }
+.public-site .gallery-list button:hover img {
+    transform: scale(1.038);
+  }
+.public-site .gallery-list button:hover svg {
+    transform: scale(1.13);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+.public-site .photo-clock {
+    display: none;
+  }
+.public-site :is(.quick a, .stage, .portal-link, .line-link, .action):hover svg:last-child {
+    transform: none;
   }
 }
